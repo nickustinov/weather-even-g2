@@ -31,7 +31,7 @@ import {
   CHART_VALUES_X,
   displayTime,
   precipUnit,
-  rebuildPage,
+  rebuildScreenPage,
   renderDottedNumberBytes,
   sendImage,
   todayDateString,
@@ -66,7 +66,7 @@ export async function showRainScreen(w: WeatherData): Promise<void> {
   // chars so the fixed CHART_HEADLINE_OPTS dotSize never overflows.
   const totalStr = totalRaw < 10 ? totalRaw.toFixed(1) : Math.round(totalRaw).toString()
 
-  await rebuildPage({
+  await rebuildScreenPage({
     containerTotalNum: 7,
     textObject: [
       new TextContainerProperty({

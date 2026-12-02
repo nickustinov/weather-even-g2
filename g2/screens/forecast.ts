@@ -9,7 +9,7 @@ import { state } from '../state'
 import type { WeatherData } from '../state'
 import { drawWeatherIcon } from '../weather-icons'
 import { t } from '../i18n'
-import { rebuildPage, sendImage, wmoShort } from '../render-shared'
+import { rebuildScreenPage, sendImage, wmoShort } from '../render-shared'
 
 const FORECAST_DAYS = 10
 
@@ -131,7 +131,7 @@ export async function showForecastScreen(w: WeatherData): Promise<void> {
   const HI_COL_X = PCT_COL_X - HI_COL_W - 4
   const BARS_COL_X = HI_COL_X - BARS_COL_W - 4
 
-  await rebuildPage({
+  await rebuildScreenPage({
     containerTotalNum: 8,
     textObject: [
       new TextContainerProperty({

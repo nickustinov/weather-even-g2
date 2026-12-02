@@ -6,7 +6,7 @@
 
 import { state } from './state'
 import type { Screen } from './state'
-import { getScreenPrefs } from './api'
+import { effectiveScreens } from './screen-menu'
 import { showTodayScreen } from './screens/today'
 import { showForecastScreen } from './screens/forecast'
 import { showRainScreen } from './screens/rain'
@@ -68,14 +68,6 @@ export async function showScreen(): Promise<void> {
   }
 }
 
-// Effective screen list = user-ordered, only the enabled ones. Always
-// includes at least one entry (we enforce that on save) so navigation never
-// hits an empty array.
-function effectiveScreens(): Screen[] {
-  const enabled = getScreenPrefs().filter(p => p.enabled).map(p => p.id)
-  return enabled.length > 0 ? enabled : ['today']
-}
-
 function snapScreenIndex(list: Screen[]): number {
   const idx = list.indexOf(state.screen)
   return idx >= 0 ? idx : 0
@@ -93,6 +85,15 @@ export function prevScreen(): void {
   const cur = snapScreenIndex(list)
   state.screenIndex = (cur - 1 + list.length) % list.length
   state.screen = list[state.screenIndex]
+}
+
+/** Jump straight to `screen`, if it is one of the enabled screens. */
+export function goToScreen(screen: Screen): boolean {
+  const index = effectiveScreens().indexOf(screen)
+  if (index < 0) return false
+  state.screenIndex = index
+  state.screen = screen
+  return true
 }
 
 export function firstScreen(): void {

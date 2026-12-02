@@ -24,7 +24,7 @@ import {
   dayProgress,
   displayTime,
   formatHm,
-  rebuildPage,
+  rebuildScreenPage,
   sendImage,
   todayDateString,
 } from '../render-shared'
@@ -137,7 +137,7 @@ export async function showSunScreen(w: WeatherData): Promise<void> {
     distance !== null ? `${distance.toLocaleString()} ${t('glasses.unit_km')}` : '–',
   ].join('\n')
 
-  await rebuildPage({
+  await rebuildScreenPage({
     containerTotalNum: 9,
     textObject: [
       new TextContainerProperty({

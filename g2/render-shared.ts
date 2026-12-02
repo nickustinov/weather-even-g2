@@ -11,6 +11,7 @@ import {
   StartUpPageCreateResult,
   type ImageContainerProperty,
   type ListContainerProperty,
+  type MenuContainerProperty,
   type TextContainerProperty,
 } from '@evenrealities/even_hub_sdk'
 import { appendEventLog, debugLog } from '../_shared/log'
@@ -20,17 +21,27 @@ import { canvasToBytes } from './icons'
 import { state, getBridge } from './state'
 import { drawWeatherIcon } from './weather-icons'
 import { autoSizeDotted, drawDotted, measureDotted, type DotTextOpts } from './dot-digits'
+import { screenMenu } from './screen-menu'
 
 // ---------------------------------------------------------------------------
 // Page rebuild
 // ---------------------------------------------------------------------------
 
-export async function rebuildPage(config: {
+type PageConfig = {
   containerTotalNum: number
   textObject?: TextContainerProperty[]
   imageObject?: ImageContainerProperty[]
   listObject?: ListContainerProperty[]
-}): Promise<void> {
+  /** The glasses' contextual menu; omitting it clears the menu for this page. */
+  menuObject?: MenuContainerProperty
+}
+
+/** Build a swipeable weather screen, with the jump-to-screen menu attached. */
+export async function rebuildScreenPage(config: Omit<PageConfig, 'menuObject'>): Promise<void> {
+  await rebuildPage({ ...config, menuObject: screenMenu() })
+}
+
+export async function rebuildPage(config: PageConfig): Promise<void> {
   const b = getBridge()
   if (!b) return
 

@@ -29,7 +29,7 @@ import {
   CHART_TOTAL_Y,
   CHART_VALUES_X,
   displayTime,
-  rebuildPage,
+  rebuildScreenPage,
   renderDottedNumberBytes,
   sendImage,
   speedUnit,
@@ -76,7 +76,7 @@ export async function showWindScreen(w: WeatherData): Promise<void> {
   const speedStr = String(w.windSpeed)
   const currentArrow = windArrow(w.windDirection)
 
-  await rebuildPage({
+  await rebuildScreenPage({
     containerTotalNum: 7,
     textObject: [
       new TextContainerProperty({

@@ -1,7 +1,8 @@
 import { OsEventTypeList, type EvenHubEvent } from '@evenrealities/even_hub_sdk'
 import { appendEventLog, debugLog } from '../_shared/log'
 import { getBridge, state } from './state'
-import { showScreen, nextScreen, prevScreen, showCityPickerScreen } from './renderer'
+import { showScreen, nextScreen, prevScreen, goToScreen, showCityPickerScreen } from './renderer'
+import { screenForMenuItem } from './screen-menu'
 import { onForegroundEnter, onForegroundExit, onAppExit, refreshWeather } from './app'
 import { cityKey, getCities, setActiveCity } from './api'
 
@@ -12,6 +13,12 @@ import { cityKey, getCities, setActiveCity } from './api'
 // picker via tap, then immediately seeing the picker dismiss because the
 // same tap landed on the list's "‹ Back" item).
 let processing = false
+
+// A menu choice arrives right after the FOREGROUND_ENTER that closing the
+// menu fires, while that repaint usually still holds the busy guard.
+// Dropping it like other input would make the menu look dead, so it is held
+// and dispatched once the handler in flight settles.
+let queuedMenuEvent: EvenHubEvent | null = null
 
 // Set the moment shutDownPageContainer(1) is requested, cleared when the user
 // answers. While it is set, the foreground events mean something different —
@@ -61,9 +68,25 @@ async function handleCityPickerSelect(event: EvenHubEvent): Promise<void> {
   await refreshWeather()
 }
 
+function handleMenuItemClick(itemID: number | undefined): Promise<void> | void {
+  const screen = screenForMenuItem(itemID)
+  if (!screen || !goToScreen(screen)) {
+    debugLog(`Menu: item ${itemID} ignored`)
+    return
+  }
+  appendEventLog(`Menu: jump to ${screen}`)
+  state.modal = null
+  return showScreen()
+}
+
 // Returns a Promise iff the event triggered an async page rebuild; the
 // caller uses that to gate the `processing` flag.
 function dispatch(event: EvenHubEvent): Promise<void> | void {
+  // --- Glasses menu: jump straight to the chosen screen.
+  if (event.menuItemClickEvent) {
+    return handleMenuItemClick(event.menuItemClickEvent.itemID)
+  }
+
   // --- Lifecycle (sysEvent, always handled even if not on the active page).
   if (event.sysEvent) {
     const sysType = event.sysEvent.eventType ?? 0
@@ -197,16 +220,29 @@ export function onEvenHubEvent(event: EvenHubEvent): void {
   const kind = event.textEvent ? `text:${event.textEvent.eventType ?? 0}`
     : event.listEvent ? `list:${event.listEvent.eventType ?? 0}`
     : event.sysEvent ? `sys:${event.sysEvent.eventType ?? 0}`
+    : event.menuItemClickEvent ? `menu:${event.menuItemClickEvent.itemID ?? 0}`
     : 'other'
   if (processing) {
+    if (event.menuItemClickEvent) {
+      queuedMenuEvent = event
+      debugLog(`Event ${kind} QUEUED (busy) screen=${state.screen}`)
+      return
+    }
     debugLog(`Event ${kind} DROPPED (busy) screen=${state.screen}`)
     return
   }
   debugLog(`Event ${kind} screen=${state.screen} modal=${state.modal ?? '-'}`)
 
-  const result = dispatch(event)
-  if (result instanceof Promise) {
-    processing = true
-    void result.finally(() => { processing = false })
-  }
+  run(dispatch(event))
+}
+
+function run(result: Promise<void> | void): void {
+  if (!(result instanceof Promise)) return
+  processing = true
+  void result.finally(() => {
+    processing = false
+    const queued = queuedMenuEvent
+    queuedMenuEvent = null
+    if (queued) run(dispatch(queued))
+  })
 }

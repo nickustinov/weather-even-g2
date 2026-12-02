@@ -12,7 +12,7 @@ import {
   daylightRemaining,
   displayTime,
   formatPressure,
-  rebuildPage,
+  rebuildScreenPage,
   sendImage,
   speedUnit,
   todayDateString,
@@ -166,7 +166,7 @@ export async function showTodayScreen(w: WeatherData): Promise<void> {
 
   const headlineText = `${w.currentTemp}°`
 
-  await rebuildPage({
+  await rebuildScreenPage({
     containerTotalNum: 5,
     textObject: [
       new TextContainerProperty({

@@ -18,6 +18,7 @@ export async function refreshWeather(): Promise<void> {
 
   try {
     state.weather = await fetchWeather(city, getUnitPrefs())
+    lastFetchAt = Date.now()
     appendEventLog(`Weather: refreshed for ${city.name}`)
   } catch (err) {
     console.error('[weather] refreshWeather failed', err)
@@ -28,7 +29,9 @@ export async function refreshWeather(): Promise<void> {
   await showScreen()
 }
 
+const REFRESH_INTERVAL_MS = 15 * 60_000
 let refreshInterval: ReturnType<typeof setInterval> | null = null
+let lastFetchAt = 0
 let unsubscribeEvents: (() => void) | null = null
 
 // Minimum gap between GPS fixes triggered by foreground-enter. The periodic
@@ -44,7 +47,7 @@ function startRefreshLoop(): void {
   if (refreshInterval) return
   refreshInterval = setInterval(() => {
     void refreshWeather()
-  }, 15 * 60_000)
+  }, REFRESH_INTERVAL_MS)
 }
 
 function stopRefreshLoop(): void {
@@ -70,11 +73,19 @@ export async function onForegroundEnter(): Promise<void> {
       if (moved && getActiveCity()?.kind === 'current') void refreshWeather()
     })
   }
-  if (getSavedCity()) {
-    await refreshWeather()
-  } else {
+  if (!getSavedCity()) {
     await showSetupMessage()
+    return
   }
+  // Closing the glasses menu lands here too, just before the chosen item's
+  // click. Re-fetching and resetting to the first screen would throw the
+  // user off the screen they were on. Data younger than one refresh
+  // interval is as fresh as the loop keeps it anyway, so only repaint.
+  if (state.weather && Date.now() - lastFetchAt < REFRESH_INTERVAL_MS) {
+    await showScreen()
+    return
+  }
+  await refreshWeather()
 }
 
 // FOREGROUND_EXIT (type 5) means the app went to background — the SDK is

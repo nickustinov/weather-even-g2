@@ -9,7 +9,7 @@ import { canvasToBytes } from '../icons'
 import { state } from '../state'
 import type { HourlyPoint, WeatherData } from '../state'
 import { drawWeatherIcon } from '../weather-icons'
-import { displayTime, rebuildPage, sendImage, todayDateString } from '../render-shared'
+import { displayTime, rebuildScreenPage, sendImage, todayDateString } from '../render-shared'
 
 // Vertical 2-column hourly forecast. Each column shows 8 hours with one
 // text container per data type (times / temps / percents) and 2 image
@@ -156,7 +156,7 @@ export async function showHoursScreen(w: WeatherData): Promise<void> {
   const left = columnContainers(leftHours, 0, LEFT_IDS, 0)
   const right = columnContainers(rightHours, RIGHT_HALF_OFFSET, RIGHT_IDS, 0)
 
-  await rebuildPage({
+  await rebuildScreenPage({
     containerTotalNum: 11,
     textObject: [
       new TextContainerProperty({

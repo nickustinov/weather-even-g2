@@ -31,7 +31,7 @@ import {
   CHART_VALUES_W,
   CHART_VALUES_X,
   displayTime,
-  rebuildPage,
+  rebuildScreenPage,
   renderDottedNumberBytes,
   sendImage,
   todayDateString,
@@ -61,7 +61,7 @@ export async function showHumidityScreen(w: WeatherData): Promise<void> {
   const currentStr = String(w.humidity)
   const comfort = humidityComfort(w.humidity)
 
-  await rebuildPage({
+  await rebuildScreenPage({
     containerTotalNum: 7,
     textObject: [
       new TextContainerProperty({

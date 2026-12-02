@@ -1,15 +1,15 @@
 {
   "name": "weather-even-g2",
-  "version": "2.2.3",
+  "version": "2.3.0",
   "scripts": {
     "dev": "vite --host 0.0.0.0 --port 5173",
     "build": "vite build",
     "preview": "vite preview",
     "qr": "evenhub qr --http --port 5173",
-    "pack": "npm run build && evenhub pack app.json dist -o weather.ehpk"
+    "pack": "npm run build && evenhub pack app.json dist -o weather.ehpk --sdk-ver $(node -p \"require('./node_modules/@evenrealities/even_hub_sdk/package.json').version\")"
   },
   "dependencies": {
-    "@evenrealities/even_hub_sdk": "^0.0.13",
+    "@evenrealities/even_hub_sdk": "^0.0.16",
     "@evenrealities/pretext": "^0.1.4",
     "@phosphor-icons/core": "^2.1.1",
     "@tailwindcss/vite": "^4.3.0",
@@ -23,7 +23,7 @@
     "tailwindcss": "^4.3.0"
   },
   "devDependencies": {
-    "@evenrealities/evenhub-cli": "^0.1.9",
+    "@evenrealities/evenhub-cli": "^0.2.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@types/suncalc": "^1.9.2",

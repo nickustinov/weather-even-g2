@@ -31,7 +31,7 @@ import {
   CHART_VALUES_W,
   CHART_VALUES_X,
   displayTime,
-  rebuildPage,
+  rebuildScreenPage,
   renderDottedNumberBytes,
   sendImage,
   todayDateString,
@@ -83,7 +83,7 @@ export async function showUvScreen(w: WeatherData): Promise<void> {
   const current = w.hourly[0]?.uvIndex ?? 0
   const currentStr = current < 10 ? current.toFixed(1) : String(Math.round(current))
 
-  await rebuildPage({
+  await rebuildScreenPage({
     containerTotalNum: 7,
     textObject: [
       new TextContainerProperty({

@@ -68,6 +68,7 @@ _shared/
 | Swipe up | Previous screen |
 | Single tap | Open city picker (when >1 city saved) |
 | Double tap | System exit dialog |
+| Menu button | Jump straight to any other enabled screen |
 
 ## URL query overrides
 

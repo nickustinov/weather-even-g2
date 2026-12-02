@@ -30,7 +30,7 @@ import {
   CHART_TOTAL_Y,
   CHART_VALUES_W,
   CHART_VALUES_X,
-  rebuildPage,
+  rebuildScreenPage,
   renderDottedNumberBytes,
   sendImage,
   todayDateString,
@@ -104,7 +104,7 @@ function formatValue(v: number): string {
 export async function showAirScreen(w: WeatherData): Promise<void> {
   const aq = w.airQuality
   if (!aq) {
-    await rebuildPage({
+    await rebuildScreenPage({
       containerTotalNum: 1,
       textObject: [
         new TextContainerProperty({
@@ -135,7 +135,7 @@ export async function showAirScreen(w: WeatherData): Promise<void> {
   // elevated and by how much) is fully visible in the bars + values column.
   const headerExtra = aqiCategory(aqiValue)
 
-  await rebuildPage({
+  await rebuildScreenPage({
     containerTotalNum: 7,
     textObject: [
       new TextContainerProperty({

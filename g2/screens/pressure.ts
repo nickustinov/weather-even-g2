@@ -31,7 +31,7 @@ import {
   displayTime,
   formatPressureValue,
   pressureUnitLabel,
-  rebuildPage,
+  rebuildScreenPage,
   renderDottedNumberBytes,
   sendImage,
   todayDateString,
@@ -77,7 +77,7 @@ function pressureValuesText(w: WeatherData): string {
 export async function showPressureScreen(w: WeatherData): Promise<void> {
   const currentStr = formatPressureValue(w.pressure)
 
-  await rebuildPage({
+  await rebuildScreenPage({
     containerTotalNum: 7,
     textObject: [
       new TextContainerProperty({
