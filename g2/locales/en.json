@@ -21,7 +21,9 @@
     "about_by": "By Nick Ustinov · ",
     "location_current": "Current location",
     "location_last_known": "Last known location",
-    "location_unavailable": "Location unavailable"
+    "location_unavailable": "Location unavailable",
+    "widget": "Dashboard widget",
+    "widget_hint": "The place the Weather widget shows on your glasses Dashboard."
   },
   "screen_label": {
     "today": "Today",
@@ -193,5 +195,15 @@
     "12h": "12h",
     "eu": "EU",
     "us": "US"
+  },
+  "widget": {
+    "feels": "feels {value}°",
+    "rain_stops": "rain stops around {time}",
+    "snow_stops": "snow stops around {time}",
+    "rain_from": "rain from around {time}",
+    "snow_from": "snow from around {time}",
+    "rain_ongoing": "rain for the next {hours} hours",
+    "snow_ongoing": "snow for the next {hours} hours",
+    "dry": "dry for the next {hours} hours"
   }
 }

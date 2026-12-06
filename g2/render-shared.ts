@@ -16,7 +16,9 @@ import {
 } from '@evenrealities/even_hub_sdk'
 import { appendEventLog, debugLog } from '../_shared/log'
 import { getPrecipUnit, getPressureUnit, getTimeUnit, getWindUnit } from './api'
-import { t, tArr } from './i18n'
+import { activeTranslator, t } from './i18n'
+import { dayAndDate, displayTime as displayTimeFor, unitLabel, windLabel as windLabelFor } from './format'
+import { wmoShort as wmoShortFor } from './wmo'
 import { canvasToBytes } from './icons'
 import { state, getBridge } from './state'
 import { drawWeatherIcon } from './weather-icons'
@@ -173,31 +175,19 @@ export function renderDottedNumberBytes(text: string, w: number, h: number, fixe
 // ---------------------------------------------------------------------------
 
 export function wmoShort(code: number): string {
-  if (code === 0) return t('wmo_short.clear')
-  if (code === 1) return t('wmo_short.mostly_clear')
-  if (code === 2) return t('wmo_short.partly_cloudy')
-  if (code === 3) return t('wmo_short.overcast')
-  if (code === 45 || code === 48) return t('wmo_short.foggy')
-  if (code >= 51 && code <= 57) return t('wmo_short.drizzle')
-  if (code >= 61 && code <= 67) return t('wmo_short.rain')
-  if (code >= 71 && code <= 77) return t('wmo_short.snow')
-  if (code >= 80 && code <= 82) return t('wmo_short.showers')
-  if (code >= 85 && code <= 86) return t('wmo_short.snow_showers')
-  if (code === 95) return t('wmo_short.thunderstorm')
-  if (code >= 96) return t('wmo_short.hail_storm')
-  return ''
+  return wmoShortFor(activeTranslator(), code)
 }
 
 export function windLabel(deg: number): string {
-  return tArr('wind_dir')[Math.round(deg / 45) % 8]
+  return windLabelFor(activeTranslator(), deg)
 }
 
 export function speedUnit(): string {
-  return t(`unit_value.${getWindUnit()}`)
+  return unitLabel(activeTranslator(), getWindUnit())
 }
 
 export function precipUnit(): string {
-  return t(`unit_value.${getPrecipUnit()}`)
+  return unitLabel(activeTranslator(), getPrecipUnit())
 }
 
 // Open-Meteo returns surface pressure in hPa; convert to the user's chosen
@@ -205,7 +195,7 @@ export function precipUnit(): string {
 // mercury = hPa × 0.75006.
 export function formatPressure(hPa: number): string {
   const u = getPressureUnit()
-  const label = t(`unit_value.${u}`)
+  const label = unitLabel(activeTranslator(), u)
   if (u === 'inHg') return `${(hPa * 0.02953).toFixed(2)} ${label}`
   if (u === 'mmHg') return `${Math.round(hPa * 0.75006)} ${label}`
   return `${hPa} ${label}`
@@ -224,7 +214,7 @@ export function formatPressureValue(hPa: number): string {
 }
 
 export function pressureUnitLabel(): string {
-  return t(`unit_value.${getPressureUnit()}`)
+  return unitLabel(activeTranslator(), getPressureUnit())
 }
 
 // ---------------------------------------------------------------------------
@@ -232,7 +222,7 @@ export function pressureUnitLabel(): string {
 // ---------------------------------------------------------------------------
 
 export function todayDateString(d: Date = new Date()): string {
-  return `${tArr('days_short')[d.getDay()]} ${d.getDate()}`
+  return dayAndDate(activeTranslator(), d.getDay(), d.getDate())
 }
 
 export function timeToMinutes(hhmm: string): number {
@@ -241,35 +231,11 @@ export function timeToMinutes(hhmm: string): number {
   return Number(parts[0]) * 60 + Number(parts[1])
 }
 
-// Convert canonical 24h "HH:MM" to user-facing 12h "6:00 am" form. Lowercase
-// am/pm with a space matches the rest of the app's lowercase aesthetic.
-function to12h(hhmm: string): string {
-  const [hStr, mStr] = hhmm.split(':')
-  const h = Number(hStr)
-  if (!Number.isFinite(h)) return hhmm
-  const suffix = h >= 12 ? t('pm') : t('am')
-  const h12 = h % 12 === 0 ? 12 : h % 12
-  return `${h12}:${mStr} ${suffix}`
-}
-
-function to12hCompact(hhmm: string): string {
-  const [hStr, mStr] = hhmm.split(':')
-  const h = Number(hStr)
-  if (!Number.isFinite(h)) return hhmm
-  const suffix = h >= 12 ? t('pm') : t('am')
-  const h12 = h % 12 === 0 ? 12 : h % 12
-  // No space — "12 pm" overflows the 52px inner times column, "12pm" fits.
-  // Open-Meteo hourly readings are always on the hour, so we drop ":00".
-  if (mStr === '00') return `${h12}${suffix}`
-  return `${h12}:${mStr}${suffix}`
-}
-
 // Display a stored 24h "HH:MM" in the user's chosen format. Use compact=true
 // for narrow columns (hourly grids, chart tick labels) where "6:00 PM"
 // would wrap.
 export function displayTime(hhmm: string, compact = false): string {
-  if (getTimeUnit() === '24h') return hhmm
-  return compact ? to12hCompact(hhmm) : to12h(hhmm)
+  return displayTimeFor(activeTranslator(), getTimeUnit(), hhmm, compact)
 }
 
 export function formatHm(mins: number): string {

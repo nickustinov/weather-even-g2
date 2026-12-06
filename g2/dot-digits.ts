@@ -151,6 +151,12 @@ const GLYPHS: Record<string, Glyph> = {
   ]},
 }
 
+// Anything dots can be painted onto: a canvas 2D context in the app, a plain
+// greyscale buffer in the widget backend.
+export type RectTarget = {
+  fillRect(x: number, y: number, w: number, h: number): void
+}
+
 export type DotTextOpts = {
   dotSize?: number   // mini-dot pixel side
   dotGap?: number    // pixel gap between mini-dots within a macro cell
@@ -196,7 +202,7 @@ export function measureDotted(text: string, opts: DotTextOpts = {}): { width: nu
   return { width, height: ROWS * cell + (ROWS - 1) * cellGap }
 }
 
-function drawCell(ctx: CanvasRenderingContext2D, x: number, y: number, opts: DotTextOpts): void {
+function drawCell(ctx: RectTarget, x: number, y: number, opts: DotTextOpts): void {
   const dot = opts.dotSize ?? DEFAULT_DOT
   const gap = opts.dotGap ?? DEFAULT_GAP
   for (let r = 0; r < SUB_CELLS; r++) {
@@ -207,7 +213,7 @@ function drawCell(ctx: CanvasRenderingContext2D, x: number, y: number, opts: Dot
 }
 
 export function drawDotted(
-  ctx: CanvasRenderingContext2D,
+  ctx: RectTarget,
   text: string,
   x: number,
   y: number,

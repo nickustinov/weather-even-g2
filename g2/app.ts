@@ -5,6 +5,7 @@ import { state, setBridge } from './state'
 import { showScreen, showSetupMessage, firstScreen } from './renderer'
 import { onEvenHubEvent } from './events'
 import { preloadWeatherIcons } from './weather-icons'
+import { startWidgetSync } from './widget-sync'
 
 export async function refreshWeather(): Promise<void> {
   const city = getSavedCity()
@@ -127,6 +128,7 @@ export async function initApp(appBridge: EvenAppBridge): Promise<void> {
     onEvenHubEvent(event)
   })
 
+  startWidgetSync()
   await Promise.all([loadSettings(appBridge), preloadWeatherIcons()])
 
   // Not awaited: a fix took ~3s on device, and blocking here left the glasses

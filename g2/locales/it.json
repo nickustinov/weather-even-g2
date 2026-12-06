@@ -21,7 +21,9 @@
     "about_by": "Di Nick Ustinov · ",
     "location_current": "Posizione attuale",
     "location_last_known": "Ultima posizione nota",
-    "location_unavailable": "Posizione non disponibile"
+    "location_unavailable": "Posizione non disponibile",
+    "widget": "Widget della dashboard",
+    "widget_hint": "Il luogo mostrato dal widget Meteo nella dashboard degli occhiali."
   },
   "screen_label": {
     "today": "Oggi",
@@ -193,5 +195,15 @@
     "12h": "12h",
     "eu": "EU",
     "us": "US"
+  },
+  "widget": {
+    "feels": "percepita {value}°",
+    "rain_stops": "la pioggia smette verso le {time}",
+    "snow_stops": "la neve smette verso le {time}",
+    "rain_from": "pioggia dalle {time} circa",
+    "snow_from": "neve dalle {time} circa",
+    "rain_ongoing": "pioggia per le prossime {hours} ore",
+    "snow_ongoing": "neve per le prossime {hours} ore",
+    "dry": "asciutto per le prossime {hours} ore"
   }
 }

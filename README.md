@@ -12,6 +12,7 @@ Weather forecast for [Even Realities G2](https://www.evenrealities.com/) smart g
 - **Pollen** counts and **air quality** sub-screen using Open-Meteo's air-quality endpoint (Europe-only for pollen, AQI everywhere).
 - **Phosphor weather icons** rendered to canvas for crisp 4-bit greyscale output.
 - **Custom dotted-LED digit font** for big-headline numbers (current temp, current humidity, current UV, EU AQI, today's precipitation, current wind).
+- **Dashboard widget** – current conditions and the next rain or snow change on the Card, plus the next seven hours when expanded (Even Realities App 2.5.0+).
 
 ## Screens
 
@@ -32,10 +33,13 @@ A single tap on any screen opens a full-screen city picker (when two or more cit
 ## Architecture
 
 ```
-[G2 glasses] <--BLE--> [Even app / webview] <--HTTP--> [Open-Meteo]
+Plugin:  [G2 glasses]   <--BLE--> [Even app / webview] <--HTTPS--> [Open-Meteo]
+Widget:  [G2 Dashboard] <--BLE--  [Even app]           <--HTTPS--> [widget Worker] <--HTTPS--> [Open-Meteo]
 ```
 
-No backend. The webview calls Open-Meteo directly (free, CORS-enabled). Phone UI and glasses rendering both run in the same webview process, sharing the in-memory cache for cities / unit prefs / screen prefs.
+The plugin has no backend: the webview calls Open-Meteo directly (free, CORS-enabled). Phone UI and glasses rendering both run in the same webview process, sharing the in-memory cache for cities / unit prefs / screen prefs.
+
+The Dashboard widget runs none of our code. The Even app reads `widget/manifest.json`, takes the settings the plugin saved (location rounded to two decimals, units, language), calls the widget Worker and binds its JSON to `widget/layout.json`. The Worker (`widget/`, on Cloudflare Workers) fetches Open-Meteo, formats every string in the user's language and units, and draws the dotted headline as PNG tiles. It stores nothing and logs no locations; upstream forecasts are cached per location for 10 minutes so users at the same place share one Open-Meteo call.
 
 ```
 g2/
@@ -52,8 +56,21 @@ g2/
   moon.ts           Moon phase math + canvas-rendered terminator
   icons.ts          Canvas → 4-bit greyscale byte packing
   layout.ts         Display dimension constants (576 × 288)
-  ui.tsx            React settings panel: cities, units, screen order
+  ui.tsx            React settings panel: cities, widget location, units, screen order
+  format.ts         Locale- and unit-aware formatting shared with the widget backend
+  wmo.ts            WMO weather codes: descriptions and icon choice
+  widget-sync.ts    Saves the settings the Dashboard widget reads
   screens/          One module per swipable screen (today.ts, forecast.ts, …)
+
+widget/             Dashboard widget backend (Cloudflare Worker) and widget files
+  worker.ts         Workers entry: upstream cache + handler
+  handler.ts        GET /v1/widget
+  payload.ts        Forecast -> display-ready text and headline tiles
+  layout.ts         Card and Expanded geometry (source of layout.json)
+  manifest.ts       Manifest, endpoint and settings (source of manifest.json)
+
+public/widget/      Generated layout.json, manifest.json and icon.png
+scripts/            generate-widget.ts regenerates the widget files and icons
 
 _shared/
   app-types.ts      AppModule contract
@@ -97,6 +114,23 @@ npm run dev      # vite, host 0.0.0.0:5173
 npm run qr       # QR code pointing at the dev server (scan in the Even app)
 ```
 
+### Tests
+
+```bash
+npm test         # vitest
+npm run typecheck
+```
+
+### Dashboard widget
+
+```bash
+npm run widget:generate   # after changing widget/layout.ts, manifest.ts or the icons
+npm run widget:dev        # run the Worker locally on :8787
+npm run widget:deploy     # deploy the Worker (wrangler login first)
+```
+
+Preview the widget in the Even Realities App: Even Hub → profile → Developer hub → Widget preview, then scan the QR from `npm run qr`. The simulator does not show widgets.
+
 ### Package for distribution
 
 ```bash
@@ -106,6 +140,7 @@ npm run pack     # creates weather.ehpk for upload
 ## Tech stack
 
 - [Open-Meteo](https://open-meteo.com/) – weather + air quality + geocoding
+- [Cloudflare Workers](https://workers.cloudflare.com/) – widget backend
 - [@evenrealities/even_hub_sdk](https://www.npmjs.com/package/@evenrealities/even_hub_sdk) – glasses bridge
 - [@evenrealities/pretext](https://www.npmjs.com/package/@evenrealities/pretext) – pixel-accurate firmware-font measurement
 - [even-toolkit](https://www.npmjs.com/package/even-toolkit) – settings UI primitives (Checkbox, SearchBar, SegmentedControl, Select)

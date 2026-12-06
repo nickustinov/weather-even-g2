@@ -21,7 +21,9 @@
     "about_by": "Por Nick Ustinov · ",
     "location_current": "Ubicación actual",
     "location_last_known": "Última ubicación conocida",
-    "location_unavailable": "Ubicación no disponible"
+    "location_unavailable": "Ubicación no disponible",
+    "widget": "Widget del panel",
+    "widget_hint": "El lugar que muestra el widget del tiempo en el panel de tus gafas."
   },
   "screen_label": {
     "today": "Hoy",
@@ -193,5 +195,15 @@
     "12h": "12h",
     "eu": "EU",
     "us": "US"
+  },
+  "widget": {
+    "feels": "sensación {value}°",
+    "rain_stops": "la lluvia para hacia las {time}",
+    "snow_stops": "la nieve para hacia las {time}",
+    "rain_from": "lluvia desde las {time} aprox.",
+    "snow_from": "nieve desde las {time} aprox.",
+    "rain_ongoing": "lluvia las próximas {hours} horas",
+    "snow_ongoing": "nieve las próximas {hours} horas",
+    "dry": "sin lluvia las próximas {hours} horas"
   }
 }

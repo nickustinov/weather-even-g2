@@ -4,7 +4,8 @@ import { getBridge, state } from './state'
 import { showScreen, nextScreen, prevScreen, goToScreen, showCityPickerScreen } from './renderer'
 import { screenForMenuItem } from './screen-menu'
 import { onForegroundEnter, onForegroundExit, onAppExit, refreshWeather } from './app'
-import { cityKey, getCities, setActiveCity } from './api'
+import { getCities, setActiveCity } from './api'
+import { cityKey } from './city-key'
 
 // Drop incoming events while a previous async handler is still in flight.
 // Without this guard, a single physical tap can register twice — once on

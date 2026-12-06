@@ -21,7 +21,9 @@
     "about_by": "作者: Nick Ustinov · ",
     "location_current": "当前位置",
     "location_last_known": "上次已知位置",
-    "location_unavailable": "无法获取位置"
+    "location_unavailable": "无法获取位置",
+    "widget": "仪表盘小组件",
+    "widget_hint": "天气小组件在眼镜仪表盘上显示的地点。"
   },
   "screen_label": {
     "today": "今天",
@@ -193,5 +195,15 @@
     "12h": "12时",
     "eu": "EU",
     "us": "US"
+  },
+  "widget": {
+    "feels": "体感 {value}°",
+    "rain_stops": "雨约{time}停",
+    "snow_stops": "雪约{time}停",
+    "rain_from": "约{time}起有雨",
+    "snow_from": "约{time}起有雪",
+    "rain_ongoing": "未来{hours}小时有雨",
+    "snow_ongoing": "未来{hours}小时有雪",
+    "dry": "未来{hours}小时无降水"
   }
 }

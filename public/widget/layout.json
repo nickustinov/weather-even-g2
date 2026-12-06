@@ -1,0 +1,163 @@
+{
+  "card": {
+    "containerTotalNum": 6,
+    "textObject": [
+      {
+        "containerID": 1,
+        "containerName": "header",
+        "xPosition": 8,
+        "yPosition": 4,
+        "width": 336,
+        "height": 28,
+        "content": ""
+      },
+      {
+        "containerID": 2,
+        "containerName": "range",
+        "xPosition": 8,
+        "yPosition": 156,
+        "width": 336,
+        "height": 28,
+        "content": ""
+      },
+      {
+        "containerID": 3,
+        "containerName": "next",
+        "xPosition": 8,
+        "yPosition": 188,
+        "width": 336,
+        "height": 56,
+        "content": ""
+      }
+    ],
+    "imageObject": [
+      {
+        "containerID": 4,
+        "containerName": "head0",
+        "xPosition": 8,
+        "yPosition": 52,
+        "width": 100,
+        "height": 88
+      },
+      {
+        "containerID": 5,
+        "containerName": "head1",
+        "xPosition": 108,
+        "yPosition": 52,
+        "width": 100,
+        "height": 88
+      },
+      {
+        "containerID": 6,
+        "containerName": "head2",
+        "xPosition": 208,
+        "yPosition": 52,
+        "width": 72,
+        "height": 88
+      }
+    ]
+  },
+  "expanded": {
+    "containerTotalNum": 11,
+    "textObject": [
+      {
+        "containerID": 1,
+        "containerName": "headerFull",
+        "xPosition": 8,
+        "yPosition": 4,
+        "width": 560,
+        "height": 28,
+        "content": ""
+      },
+      {
+        "containerID": 2,
+        "containerName": "range",
+        "xPosition": 8,
+        "yPosition": 156,
+        "width": 272,
+        "height": 28,
+        "content": ""
+      },
+      {
+        "containerID": 3,
+        "containerName": "detail",
+        "xPosition": 8,
+        "yPosition": 184,
+        "width": 272,
+        "height": 28,
+        "content": ""
+      },
+      {
+        "containerID": 4,
+        "containerName": "next",
+        "xPosition": 8,
+        "yPosition": 212,
+        "width": 272,
+        "height": 56,
+        "content": ""
+      },
+      {
+        "containerID": 5,
+        "containerName": "times",
+        "xPosition": 284,
+        "yPosition": 54,
+        "width": 60,
+        "height": 196,
+        "content": ""
+      },
+      {
+        "containerID": 6,
+        "containerName": "temps",
+        "xPosition": 348,
+        "yPosition": 54,
+        "width": 42,
+        "height": 196,
+        "content": ""
+      },
+      {
+        "containerID": 7,
+        "containerName": "precip",
+        "xPosition": 394,
+        "yPosition": 54,
+        "width": 48,
+        "height": 196,
+        "content": ""
+      },
+      {
+        "containerID": 8,
+        "containerName": "conds",
+        "xPosition": 446,
+        "yPosition": 54,
+        "width": 126,
+        "height": 196,
+        "content": ""
+      }
+    ],
+    "imageObject": [
+      {
+        "containerID": 9,
+        "containerName": "head0",
+        "xPosition": 8,
+        "yPosition": 52,
+        "width": 100,
+        "height": 88
+      },
+      {
+        "containerID": 10,
+        "containerName": "head1",
+        "xPosition": 108,
+        "yPosition": 52,
+        "width": 100,
+        "height": 88
+      },
+      {
+        "containerID": 11,
+        "containerName": "head2",
+        "xPosition": 208,
+        "yPosition": 52,
+        "width": 72,
+        "height": 88
+      }
+    ]
+  }
+}

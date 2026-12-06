@@ -51,7 +51,7 @@ export function getLocale(): Locale {
 }
 
 export function setLocaleSync(locale: Locale): boolean {
-  if (!SUPPORTED_LOCALES.includes(locale)) return false
+  if (!isLocale(locale)) return false
   if (currentLocale === locale) return false
   currentLocale = locale
   for (const cb of listeners) cb(locale)
@@ -65,7 +65,11 @@ export function onLocaleChange(cb: (locale: Locale) => void): void {
 export function detectBrowserLocale(): Locale {
   const lang = (typeof navigator !== 'undefined' && navigator.language) || 'en'
   const base = lang.split('-')[0].toLowerCase()
-  return SUPPORTED_LOCALES.includes(base as Locale) ? (base as Locale) : 'en'
+  return isLocale(base) ? base : 'en'
+}
+
+export function isLocale(value: string): value is Locale {
+  return (SUPPORTED_LOCALES as string[]).includes(value)
 }
 
 function lookup(dict: Dict, key: string): unknown {
@@ -78,8 +82,15 @@ function lookup(dict: Dict, key: string): unknown {
   return val
 }
 
-export function t(key: string, params?: Record<string, string | number>): string {
-  let val = lookup(dictionaries[currentLocale], key)
+// Strings for one fixed locale. The widget backend formats each request in the
+// language it names, so it cannot go through the app's single active locale.
+export type Translator = {
+  t: (key: string, params?: Record<string, string | number>) => string
+  tArr: (key: string) => string[]
+}
+
+function translate(locale: Locale, key: string, params?: Record<string, string | number>): string {
+  let val = lookup(dictionaries[locale], key)
   if (typeof val !== 'string') val = lookup(dictionaries.en, key)
   if (typeof val !== 'string') return key
   if (!params) return val
@@ -89,9 +100,36 @@ export function t(key: string, params?: Record<string, string | number>): string
   })
 }
 
-export function tArr(key: string): string[] {
-  const val = lookup(dictionaries[currentLocale], key)
+function translateArr(locale: Locale, key: string): string[] {
+  const val = lookup(dictionaries[locale], key)
   if (Array.isArray(val)) return val as string[]
   const fb = lookup(dictionaries.en, key)
   return Array.isArray(fb) ? (fb as string[]) : []
+}
+
+const translators = new Map<Locale, Translator>()
+
+export function translator(locale: Locale): Translator {
+  let tr = translators.get(locale)
+  if (!tr) {
+    tr = {
+      t: (key, params) => translate(locale, key, params),
+      tArr: (key) => translateArr(locale, key),
+    }
+    translators.set(locale, tr)
+  }
+  return tr
+}
+
+// The app's own strings follow the locale picked in settings.
+export function activeTranslator(): Translator {
+  return translator(currentLocale)
+}
+
+export function t(key: string, params?: Record<string, string | number>): string {
+  return translate(currentLocale, key, params)
+}
+
+export function tArr(key: string): string[] {
+  return translateArr(currentLocale, key)
 }

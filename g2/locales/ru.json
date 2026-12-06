@@ -21,7 +21,9 @@
     "about_by": "Автор: Nick Ustinov · ",
     "location_current": "Текущее местоположение",
     "location_last_known": "Последнее известное местоположение",
-    "location_unavailable": "Местоположение недоступно"
+    "location_unavailable": "Местоположение недоступно",
+    "widget": "Виджет для панели",
+    "widget_hint": "Место, которое виджет погоды показывает на панели очков."
   },
   "screen_label": {
     "today": "Сегодня",
@@ -193,5 +195,15 @@
     "12h": "12ч",
     "eu": "EU",
     "us": "US"
+  },
+  "widget": {
+    "feels": "ощущается {value}°",
+    "rain_stops": "дождь закончится около {time}",
+    "snow_stops": "снег закончится около {time}",
+    "rain_from": "дождь примерно с {time}",
+    "snow_from": "снег примерно с {time}",
+    "rain_ongoing": "дождь ближайшие {hours} часов",
+    "snow_ongoing": "снег ближайшие {hours} часов",
+    "dry": "без осадков ближайшие {hours} часов"
   }
 }

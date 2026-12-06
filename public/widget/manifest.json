@@ -1,0 +1,192 @@
+{
+  "layout": "layout.json",
+  "icon": "icon.png",
+  "config": {
+    "lat": {
+      "type": "string",
+      "source": {
+        "localStorage": "widget:lat"
+      },
+      "required": true
+    },
+    "lon": {
+      "type": "string",
+      "source": {
+        "localStorage": "widget:lon"
+      },
+      "required": true
+    },
+    "place": {
+      "type": "string",
+      "source": {
+        "localStorage": "widget:place"
+      },
+      "required": false
+    },
+    "temp": {
+      "type": "string",
+      "source": {
+        "localStorage": "widget:temp"
+      },
+      "required": true,
+      "enum": [
+        "C",
+        "F"
+      ]
+    },
+    "wind": {
+      "type": "string",
+      "source": {
+        "localStorage": "widget:wind"
+      },
+      "required": true,
+      "enum": [
+        "kmh",
+        "mph",
+        "ms"
+      ]
+    },
+    "time": {
+      "type": "string",
+      "source": {
+        "localStorage": "widget:time"
+      },
+      "required": true,
+      "enum": [
+        "24h",
+        "12h"
+      ]
+    },
+    "lang": {
+      "type": "string",
+      "source": {
+        "localStorage": "widget:lang"
+      },
+      "required": true,
+      "enum": [
+        "en",
+        "zh",
+        "es",
+        "fr",
+        "pt",
+        "ru",
+        "de",
+        "ja",
+        "ko",
+        "it",
+        "nl"
+      ]
+    }
+  },
+  "interval": {
+    "seconds": 900
+  },
+  "data": {
+    "interval": 900,
+    "endpoint": "https://weather-widget.allflix-tmdb-proxy.workers.dev/v1/widget",
+    "request": {
+      "method": "GET",
+      "url": "https://weather-widget.allflix-tmdb-proxy.workers.dev/v1/widget",
+      "query": {
+        "lat": {
+          "from": "config.lat"
+        },
+        "lon": {
+          "from": "config.lon"
+        },
+        "place": {
+          "from": "config.place"
+        },
+        "temp": {
+          "from": "config.temp"
+        },
+        "wind": {
+          "from": "config.wind"
+        },
+        "time": {
+          "from": "config.time"
+        },
+        "lang": {
+          "from": "config.lang"
+        }
+      }
+    },
+    "responseMap": {
+      "header": "$.header",
+      "range": "$.range",
+      "next": "$.next",
+      "headerFull": "$.headerFull",
+      "detail": "$.detail",
+      "times": "$.times",
+      "temps": "$.temps",
+      "precip": "$.precip",
+      "conds": "$.conds",
+      "head0": "$.head0",
+      "head1": "$.head1",
+      "head2": "$.head2"
+    }
+  },
+  "defaultData": {
+    "config": {
+      "lat": "59.91",
+      "lon": "10.75",
+      "place": "Oslo",
+      "temp": "C",
+      "wind": "kmh",
+      "time": "24h",
+      "lang": "en"
+    },
+    "response": {
+      "header": "oslo  ·  rain",
+      "headerFull": "oslo  ·  sun 6  ·  rain",
+      "range": "↑ 11°    ↓ 5°",
+      "detail": "feels 6°  ·  18 km/h sw",
+      "next": "rain stops around 16:00",
+      "times": "15:00\n16:00\n17:00\n18:00\n19:00",
+      "temps": "9°\n8°\n8°\n7°\n7°\n6°\n6°",
+      "precip": "70%\n25%\n15%\n10%\n5%\n5%\n5%",
+      "conds": "rain\novercast\novercast",
+      "head0": "iVBORw0KGgoAAAANSUhEUgAAAGQAAABYCAAAAAAmMQ1eAAAAc0lEQVR4nO3VMQqAMBQE0dz/BrmtXUALfybIRmUe6TSsTGNrkqRC7/UBlzeORJgLMdcMNH19+eby6VFkJMJciLkQcyHmQsy1ZkzPnPryxpEIcyHmelzkO78So2YuxFyIuRBzIeYaVn7t7xyJMBdiLkn6qQPM00ULrlKLPgAAAABJRU5ErkJggg==",
+      "head1": "iVBORw0KGgoAAAANSUhEUgAAAGQAAABYCAAAAAAmMQ1eAAABpUlEQVR4nO2YO5ODIBSFrWmpba1tY0urra22saVdW1poz79dks3GTFQkuZCd2blfpzIcOHAfSVEwDMMwDMMwDPPXlKfWo8p8CrK3uGGHKouEGAA3qcqjegPoDNtpLEyzPFYaUKk12tWctcGQVkPBrNwRc1qVBk6u3wqNLp2GsG7zlIVBukt23jvjEiaVhsS892lEs/fpFcRlpnpfn7yVariEuLVuf8iEjRvxAtLHm9GTnjHuD1I0vyqLqfqZJxDaZWgFh9Rwt5PogvcU+n2Nh9BQTmQS6WPTH0EkEBrpRJrYjUjCwY+x1z96NRtoRK/m/QIZKyIsIa3EinSUihLpgo+mUAwdUKOPGaZpmcvZiCX2mCga3uxzhMZMMKu4tiIHAeDbCKKGz+EOQ2AO0fpKQNXwKjNsu53k5cmXTJemuncOl9r4zLXjNh19GzeZZvTF9xmtx2y/HaTd6iITo9N38SsUpc5G8g/Nao7TzZssZpUI9Kw0FrO+9ptvIotZHTG5B9APZqXKJivk7+3NZ9ZCRrPu5DTrDpv1At0HzCpExn/SGIb5LN89RZl1fxP8ngAAAABJRU5ErkJggg==",
+      "head2": "iVBORw0KGgoAAAANSUhEUgAAAEgAAABYCAAAAABzUO4AAAAAHElEQVR4nO3BAQEAAACCIP+vbkhAAQAAAAAAfBgZGAABPjavhgAAAABJRU5ErkJggg=="
+    }
+  },
+  "bindings": {
+    "header": {
+      "from": "data.header"
+    },
+    "range": {
+      "from": "data.range"
+    },
+    "next": {
+      "from": "data.next"
+    },
+    "headerFull": {
+      "from": "data.headerFull"
+    },
+    "detail": {
+      "from": "data.detail"
+    },
+    "times": {
+      "from": "data.times"
+    },
+    "temps": {
+      "from": "data.temps"
+    },
+    "precip": {
+      "from": "data.precip"
+    },
+    "conds": {
+      "from": "data.conds"
+    },
+    "head0": {
+      "from": "data.head0"
+    },
+    "head1": {
+      "from": "data.head1"
+    },
+    "head2": {
+      "from": "data.head2"
+    }
+  }
+}

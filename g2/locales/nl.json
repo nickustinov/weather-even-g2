@@ -21,7 +21,9 @@
     "about_by": "Door Nick Ustinov · ",
     "location_current": "Huidige locatie",
     "location_last_known": "Laatst bekende locatie",
-    "location_unavailable": "Locatie niet beschikbaar"
+    "location_unavailable": "Locatie niet beschikbaar",
+    "widget": "Dashboardwidget",
+    "widget_hint": "De plaats die de weerwidget op het dashboard van je bril toont."
   },
   "screen_label": {
     "today": "Vandaag",
@@ -193,5 +195,15 @@
     "12h": "12u",
     "eu": "EU",
     "us": "US"
+  },
+  "widget": {
+    "feels": "voelt als {value}°",
+    "rain_stops": "regen stopt rond {time}",
+    "snow_stops": "sneeuw stopt rond {time}",
+    "rain_from": "regen vanaf ongeveer {time}",
+    "snow_from": "sneeuw vanaf ongeveer {time}",
+    "rain_ongoing": "regen de komende {hours} uur",
+    "snow_ongoing": "sneeuw de komende {hours} uur",
+    "dry": "droog de komende {hours} uur"
   }
 }

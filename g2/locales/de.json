@@ -21,7 +21,9 @@
     "about_by": "Von Nick Ustinov · ",
     "location_current": "Aktueller Standort",
     "location_last_known": "Letzter bekannter Standort",
-    "location_unavailable": "Standort nicht verfügbar"
+    "location_unavailable": "Standort nicht verfügbar",
+    "widget": "Dashboard-Widget",
+    "widget_hint": "Der Ort, den das Wetter-Widget im Dashboard deiner Brille zeigt."
   },
   "screen_label": {
     "today": "Heute",
@@ -193,5 +195,15 @@
     "12h": "12h",
     "eu": "EU",
     "us": "US"
+  },
+  "widget": {
+    "feels": "gefühlt {value}°",
+    "rain_stops": "regen endet gegen {time}",
+    "snow_stops": "schnee endet gegen {time}",
+    "rain_from": "regen ab etwa {time}",
+    "snow_from": "schnee ab etwa {time}",
+    "rain_ongoing": "regen in den nächsten {hours} stunden",
+    "snow_ongoing": "schnee in den nächsten {hours} stunden",
+    "dry": "trocken in den nächsten {hours} stunden"
   }
 }

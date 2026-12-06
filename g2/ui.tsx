@@ -5,13 +5,15 @@ import { SearchBar } from 'even-toolkit/web/search-bar'
 import { Select } from 'even-toolkit/web/select'
 import {
   searchCities, onSettingsLoaded,
-  getCities, getActiveCity, cityKey, addCity, removeCity, setActiveCity, setCities, onCitiesChanged,
+  getCities, getActiveCity, addCity, removeCity, setActiveCity, setCities, onCitiesChanged,
   isCurrentLocationStale,
   getScreenPrefs, saveScreenPrefs, onScreenPrefsChanged,
   getUnitPrefs, setUnitPrefs, onUnitPrefsChanged,
   getActiveLocale, setActiveLocale, onLocaleChanged,
+  hasCurrentLocationFix, getWidgetCity, setWidgetCity, onWidgetCityChanged,
 } from './api'
 import { refreshWeather } from './app'
+import { cityKey } from './city-key'
 import { LOCALE_LABELS, SUPPORTED_LOCALES, t, type Locale } from './i18n'
 import type { City, ScreenPref, UnitPrefs } from './state'
 import appManifest from '../app.json'
@@ -317,6 +319,41 @@ function CitiesEditor() {
 }
 
 const unitOpt = (v: string) => ({ value: v, label: t(`unit_value.${v}`) })
+
+// Where the Dashboard widget's forecast is for. The current-location entry is
+// offered only once it has a fix, matching what the widget can actually use.
+function WidgetPicker() {
+  const [cities, setCitiesState] = useState<City[]>(() => getCities())
+  const [chosen, setChosen] = useState<City | null>(() => getWidgetCity())
+
+  useEffect(() => {
+    const sync = () => {
+      setCitiesState(getCities())
+      setChosen(getWidgetCity())
+    }
+    onSettingsLoaded(sync)
+    onCitiesChanged(sync)
+    onWidgetCityChanged(sync)
+  }, [])
+
+  const options = cities
+    .filter(c => c.kind !== 'current' || hasCurrentLocationFix())
+    .map(c => ({
+      value: cityKey(c),
+      label: c.kind === 'current' ? `⌖ ${t('browser.location_current')}` : cityLabel(c),
+    }))
+
+  return (
+    <div className="weather-card">
+      <p className="text-normal-body" style={{ margin: options.length > 0 ? '0 0 12px' : 0, color: 'var(--color-text-dim)' }}>
+        {t('browser.widget_hint')}
+      </p>
+      {chosen && options.length > 0 && (
+        <Select value={cityKey(chosen)} options={options} onValueChange={(key) => void setWidgetCity(key)} />
+      )}
+    </div>
+  )
+}
 
 function UnitRow({
   label,
@@ -637,6 +674,9 @@ function SettingsPanel() {
 
       <h2 className="text-large-title" style={{ margin: 'var(--spacing-cross) 0' }}>{t('browser.cities')}</h2>
       <CitiesEditor />
+
+      <h2 className="text-large-title" style={{ margin: 'var(--spacing-cross) 0' }}>{t('browser.widget')}</h2>
+      <WidgetPicker />
 
       <h2 className="text-large-title" style={{ margin: 'var(--spacing-cross) 0' }}>{t('browser.units')}</h2>
       <UnitPicker />

@@ -1,12 +1,18 @@
 {
   "name": "weather-even-g2",
-  "version": "2.3.0",
+  "version": "2.4.0",
+  "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0 --port 5173",
     "build": "vite build",
     "preview": "vite preview",
     "qr": "evenhub qr --http --port 5173",
-    "pack": "npm run build && evenhub pack app.json dist -o weather.ehpk --sdk-ver $(node -p \"require('./node_modules/@evenrealities/even_hub_sdk/package.json').version\")"
+    "pack": "npm run build && evenhub pack app.json dist -o weather.ehpk --sdk-ver $(node -p \"require('./node_modules/@evenrealities/even_hub_sdk/package.json').version\")",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json && tsc -p widget/tsconfig.json",
+    "widget:generate": "tsx scripts/generate-widget.ts",
+    "widget:dev": "wrangler dev -c widget/wrangler.toml",
+    "widget:deploy": "wrangler deploy -c widget/wrangler.toml"
   },
   "dependencies": {
     "@evenrealities/even_hub_sdk": "^0.0.16",
@@ -23,11 +29,16 @@
     "tailwindcss": "^4.3.0"
   },
   "devDependencies": {
-    "@evenrealities/evenhub-cli": "^0.2.0",
+    "@cloudflare/workers-types": "^5.20261203.1",
+    "@evenrealities/evenhub-cli": "^0.3.1",
+    "@resvg/resvg-js": "^2.6.2",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@types/suncalc": "^1.9.2",
+    "tsx": "^4.23.15",
     "typescript": "^5.9.3",
-    "vite": "^7.3.1"
+    "vite": "^7.3.1",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.171.0"
   }
 }

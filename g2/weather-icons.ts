@@ -11,11 +11,7 @@ import cloudFogSvg from '@phosphor-icons/core/assets/thin/cloud-fog-thin.svg?raw
 import cloudRainSvg from '@phosphor-icons/core/assets/thin/cloud-rain-thin.svg?raw'
 import cloudSnowSvg from '@phosphor-icons/core/assets/thin/cloud-snow-thin.svg?raw'
 import cloudLightningSvg from '@phosphor-icons/core/assets/thin/cloud-lightning-thin.svg?raw'
-
-type IconKey =
-  | 'sun' | 'moon'
-  | 'cloudSun' | 'cloudMoon'
-  | 'cloud' | 'cloudFog' | 'cloudRain' | 'cloudSnow' | 'cloudLightning'
+import { wmoToIconKey, type IconKey } from './wmo'
 
 const SVGS: Record<IconKey, string> = {
   sun: sunSvg,
@@ -27,21 +23,6 @@ const SVGS: Record<IconKey, string> = {
   cloudRain: cloudRainSvg,
   cloudSnow: cloudSnowSvg,
   cloudLightning: cloudLightningSvg,
-}
-
-// Only clear/mainly-clear/partly-cloudy have day-vs-night variants. Rain,
-// snow, fog, storm look the same at night so they reuse a single icon.
-export function wmoToIconKey(wmoCode: number, isDay = true): IconKey {
-  if (wmoCode === 0) return isDay ? 'sun' : 'moon'
-  if (wmoCode <= 2) return isDay ? 'cloudSun' : 'cloudMoon'
-  if (wmoCode === 3) return 'cloud'
-  if (wmoCode === 45 || wmoCode === 48) return 'cloudFog'
-  if (wmoCode >= 51 && wmoCode <= 67) return 'cloudRain'
-  if (wmoCode >= 71 && wmoCode <= 77) return 'cloudSnow'
-  if (wmoCode >= 80 && wmoCode <= 82) return 'cloudRain'
-  if (wmoCode >= 85 && wmoCode <= 86) return 'cloudSnow'
-  if (wmoCode >= 95) return 'cloudLightning'
-  return 'cloud'
 }
 
 const imageCache = new Map<IconKey, HTMLImageElement>()

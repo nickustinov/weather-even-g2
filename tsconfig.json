@@ -14,5 +14,7 @@
       "@/*": ["./src/*"]
     }
   },
-  "include": ["src", "g2", "_shared"]
+  "include": ["src", "g2", "_shared", "widget", "scripts", "vitest.config.ts"],
+  // The Workers entry needs Cloudflare's runtime types: see widget/tsconfig.json.
+  "exclude": ["widget/worker.ts"]
 }

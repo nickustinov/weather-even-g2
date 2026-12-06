@@ -7,7 +7,10 @@ import type {
 } from './state'
 import { DEFAULT_SCREEN_PREFS, DEFAULT_UNIT_PREFS, SCREENS, getBridge } from './state'
 import { appendEventLog } from '../_shared/log'
-import { detectBrowserLocale, getLocale, setLocaleSync, SUPPORTED_LOCALES, t, tArr, type Locale } from './i18n'
+import { cityKey, CURRENT_KEY } from './city-key'
+import { resolveWidgetCity } from './widget-config'
+import { activeTranslator, detectBrowserLocale, getLocale, setLocaleSync, SUPPORTED_LOCALES, t, tArr, type Locale } from './i18n'
+import { wmoDescription as wmoDescriptionFor } from './wmo'
 
 const CITY_KEY = 'weather:city'        // legacy: single-city storage, migrated
 const CITIES_KEY = 'weather:cities'
@@ -18,12 +21,9 @@ const UNIT_KEY = 'weather:unit'        // legacy: 'metric'|'imperial', migrated
 const UNIT_PREFS_KEY = 'weather:units'
 const SCREENS_KEY = 'weather:screens'
 const LOCALE_KEY = 'weather:locale'
+const WIDGET_CITY_KEY = 'weather:widget-city'
 
 // --- Settings (SDK local storage + memory cache) ---
-
-// Fixed identity of the GPS entry. Persisted as the active-city reference, so
-// it must never collide with a coordinate key (which always contains a comma).
-export const CURRENT_KEY = 'current'
 
 // Last successful fix, persisted so the entry still names a real place when a
 // later launch is denied GPS or gets no fix indoors. `updatedAt` is epoch ms.
@@ -59,18 +59,10 @@ const screenPrefsListeners: Array<() => void> = []
 const citiesListeners: Array<() => void> = []
 const unitPrefsListeners: Array<() => void> = []
 const localeListeners: Array<() => void> = []
-
-// Stable identifier for a city — coordinates uniquely identify a place
-// (two cities sharing a name distinguish themselves by lat/lng) and survive
-// rename quirks in the geocoder.
-//
-// The GPS entry is the exception: its coordinates change on every fix, so a
-// coordinate key would make it look like a different city each launch and
-// break the stored active-city reference. It gets a fixed key instead.
-export function cityKey(city: City): string {
-  if (city.kind === 'current') return CURRENT_KEY
-  return `${city.latitude.toFixed(4)},${city.longitude.toFixed(4)}`
-}
+// The Dashboard widget's place, as a cityKey. Empty until chosen, which makes
+// the widget follow the first city in the list.
+let cachedWidgetCityKey = ''
+const widgetCityListeners: Array<() => void> = []
 
 export function onSettingsLoaded(cb: () => void): void {
   settingsListeners.push(cb)
@@ -142,6 +134,9 @@ export async function loadSettings(b: EvenAppBridge): Promise<void> {
       await b.setLocalStorage(UNIT_PREFS_KEY, JSON.stringify(cachedUnitPrefs))
     }
   }
+
+  const rawWidgetCity = await b.getLocalStorage(WIDGET_CITY_KEY)
+  if (rawWidgetCity) cachedWidgetCityKey = rawWidgetCity
 
   const rawLocale = await b.getLocalStorage(LOCALE_KEY)
   const stored = rawLocale as Locale | null
@@ -318,6 +313,21 @@ export async function setActiveCity(key: string): Promise<void> {
 
 export function onCitiesChanged(cb: () => void): void {
   citiesListeners.push(cb)
+}
+
+export function getWidgetCity(): City | null {
+  return resolveWidgetCity(getCities(), cachedWidgetCityKey, hasCurrentLocationFix())
+}
+
+export async function setWidgetCity(key: string): Promise<void> {
+  cachedWidgetCityKey = key
+  const b = getBridge()
+  if (b) await b.setLocalStorage(WIDGET_CITY_KEY, key)
+  for (const cb of widgetCityListeners) cb()
+}
+
+export function onWidgetCityChanged(cb: () => void): void {
+  widgetCityListeners.push(cb)
 }
 
 // Legacy name kept for the city-search flow in ui.tsx — adds the city to
@@ -655,18 +665,7 @@ async function relocalizeSavedCities(): Promise<void> {
 }
 
 export function wmoDescription(code: number): string {
-  if (code === 0) return t('wmo_long.clear')
-  if (code === 1) return t('wmo_long.mainly_clear')
-  if (code === 2) return t('wmo_long.partly_cloudy')
-  if (code === 3) return t('wmo_long.overcast')
-  if (code === 45 || code === 48) return t('wmo_long.foggy')
-  if (code >= 51 && code <= 57) return t('wmo_long.drizzle')
-  if (code >= 61 && code <= 67) return t('wmo_long.rain')
-  if (code >= 71 && code <= 77) return t('wmo_long.snow')
-  if (code >= 80 && code <= 82) return t('wmo_long.rain_showers')
-  if (code >= 85 && code <= 86) return t('wmo_long.snow_showers')
-  if (code >= 95) return t('wmo_long.thunderstorm')
-  return t('wmo_long.unknown')
+  return wmoDescriptionFor(activeTranslator(), code)
 }
 
 // Headline-friendly summary that appends cloud-cover percentage to the

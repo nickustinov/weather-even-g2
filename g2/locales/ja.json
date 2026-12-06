@@ -21,7 +21,9 @@
     "about_by": "作: Nick Ustinov · ",
     "location_current": "現在地",
     "location_last_known": "最後に取得した位置",
-    "location_unavailable": "位置情報を取得できません"
+    "location_unavailable": "位置情報を取得できません",
+    "widget": "ダッシュボードウィジェット",
+    "widget_hint": "メガネのダッシュボードで天気ウィジェットが表示する場所です。"
   },
   "screen_label": {
     "today": "今日",
@@ -193,5 +195,15 @@
     "12h": "12時",
     "eu": "EU",
     "us": "US"
+  },
+  "widget": {
+    "feels": "体感 {value}°",
+    "rain_stops": "{time}頃に雨がやむ見込み",
+    "snow_stops": "{time}頃に雪がやむ見込み",
+    "rain_from": "{time}頃から雨",
+    "snow_from": "{time}頃から雪",
+    "rain_ongoing": "今後{hours}時間は雨",
+    "snow_ongoing": "今後{hours}時間は雪",
+    "dry": "今後{hours}時間は降水なし"
   }
 }
