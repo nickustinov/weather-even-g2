@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { CONFIG_FIELDS, CONFIG_NAMES } from './config'
-import { buildLayout, HEADLINE, HEADLINE_TILES, IMAGE_NAMES, TEXT_NAMES } from './layout'
+import { buildLayout, TEXT_NAMES } from './layout'
 import { buildManifest, REFRESH_SECONDS, sampleResponse, SAMPLE_CONFIG, WIDGET_ENDPOINT } from './manifest'
 import { parseWidgetQuery } from './request'
 
@@ -58,11 +58,11 @@ describe('widget manifest', async () => {
     }
   })
 
-  it('embeds decodable sample tiles of the right size', () => {
-    IMAGE_NAMES.forEach((name, i) => {
-      const png = Buffer.from(manifest.defaultData.response[name], 'base64')
+  it('embeds decodable sample tiles the size of their containers', () => {
+    for (const img of Object.values(layout).flatMap(v => v.imageObject)) {
+      const png = Buffer.from(manifest.defaultData.response[img.containerName], 'base64')
       expect(png.toString('latin1', 1, 4)).toBe('PNG')
-      expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([HEADLINE_TILES[i], HEADLINE.height])
-    })
+      expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([img.width, img.height])
+    }
   })
 })

@@ -10,9 +10,9 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { GreyBitmap } from '../widget/grey-bitmap'
-import { buildLayout } from '../widget/layout'
-import { encodeGreyPng } from '../widget/png'
+import { AlphaMask } from '../widget/alpha-mask'
+import { buildLayout, INK } from '../widget/layout'
+import { encodeInkPng } from '../widget/png'
 import { iconMasksSource, renderIconMask } from './widget-icons'
 
 const STATUS_ICON = 24
@@ -23,11 +23,12 @@ export const ICON_MASKS_PATH = 'widget/icon-masks.generated.ts'
 
 const json = (value: unknown) => `${JSON.stringify(value, null, 2)}\n`
 
-// Regular weight: the thin outline the headline uses vanishes at 24 px.
+// Regular weight: the thin outline the headline uses vanishes at 24 px. Same
+// ink and transparency as the headline, so it reads on light and dark screens.
 export async function statusIconPng(): Promise<Uint8Array> {
-  const icon = new GreyBitmap(STATUS_ICON, STATUS_ICON)
+  const icon = new AlphaMask(STATUS_ICON, STATUS_ICON)
   icon.drawMask(renderIconMask('cloud-sun', STATUS_ICON, 'regular'), STATUS_ICON, STATUS_ICON, 0, 0, 255)
-  return encodeGreyPng(STATUS_ICON, STATUS_ICON, icon.data)
+  return encodeInkPng(STATUS_ICON, STATUS_ICON, INK, icon.data)
 }
 
 // The public files. Imports the manifest lazily so a run that has just

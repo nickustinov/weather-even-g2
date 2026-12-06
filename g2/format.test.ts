@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { translator } from './i18n'
-import { dayAndDate, displayTime, unitLabel, windLabel } from './format'
+import { dayAndDate, displayTime, pressureText, unitLabel, windLabel } from './format'
 
 const en = translator('en')
 
@@ -35,6 +35,18 @@ describe('displayTime', () => {
 
   it('uses the locale suffixes', () => {
     expect(displayTime(translator('ru'), '12h', '15:00')).toBe('3:00 пп')
+  })
+})
+
+describe('pressureText', () => {
+  it('writes hPa and mmHg whole and inHg to two decimals', () => {
+    expect(pressureText(en, 'hPa', 1006)).toBe('1006 hPa')
+    expect(pressureText(en, 'mmHg', 1006)).toBe('755 mmHg')
+    expect(pressureText(en, 'inHg', 1006)).toBe('29.71 inHg')
+  })
+
+  it('uses the locale’s unit names', () => {
+    expect(pressureText(translator('ru'), 'hPa', 1006)).toBe('1006 гПа')
   })
 })
 

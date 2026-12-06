@@ -202,8 +202,11 @@
     "snow_stops": "fin de la neige vers {time}",
     "rain_from": "pluie à partir de {time} environ",
     "snow_from": "neige à partir de {time} environ",
-    "rain_ongoing": "pluie pendant les {hours} prochaines heures",
-    "snow_ongoing": "neige pendant les {hours} prochaines heures",
-    "dry": "temps sec pendant les {hours} prochaines heures"
+    "rain_ongoing": "pluie encore {hours} heures",
+    "snow_ongoing": "neige encore {hours} heures",
+    "dry": "temps sec pendant les {hours} prochaines heures",
+    "dry_short": "sec",
+    "warmest": "max {temp} à {time}",
+    "coldest": "min {temp} à {time}"
   }
 }

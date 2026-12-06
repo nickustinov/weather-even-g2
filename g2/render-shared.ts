@@ -17,7 +17,7 @@ import {
 import { appendEventLog, debugLog } from '../_shared/log'
 import { getPrecipUnit, getPressureUnit, getTimeUnit, getWindUnit } from './api'
 import { activeTranslator, t } from './i18n'
-import { dayAndDate, displayTime as displayTimeFor, unitLabel, windLabel as windLabelFor } from './format'
+import { convertPressure, dayAndDate, displayTime as displayTimeFor, pressureText, unitLabel, windLabel as windLabelFor } from './format'
 import { wmoShort as wmoShortFor } from './wmo'
 import { canvasToBytes } from './icons'
 import { state, getBridge } from './state'
@@ -190,15 +190,9 @@ export function precipUnit(): string {
   return unitLabel(activeTranslator(), getPrecipUnit())
 }
 
-// Open-Meteo returns surface pressure in hPa; convert to the user's chosen
-// unit for display. Inches of mercury = hPa × 0.02953; millimetres of
-// mercury = hPa × 0.75006.
+// Open-Meteo returns surface pressure in hPa; shown in the user's chosen unit.
 export function formatPressure(hPa: number): string {
-  const u = getPressureUnit()
-  const label = unitLabel(activeTranslator(), u)
-  if (u === 'inHg') return `${(hPa * 0.02953).toFixed(2)} ${label}`
-  if (u === 'mmHg') return `${Math.round(hPa * 0.75006)} ${label}`
-  return `${hPa} ${label}`
+  return pressureText(activeTranslator(), getPressureUnit(), hPa)
 }
 
 // Just the numeric portion in the user's chosen unit — used where the
@@ -208,9 +202,8 @@ export function formatPressure(hPa: number): string {
 // "29.85" would overflow CHART_TOTAL_W=216).
 export function formatPressureValue(hPa: number): string {
   const u = getPressureUnit()
-  if (u === 'inHg') return (hPa * 0.02953).toFixed(1)
-  if (u === 'mmHg') return String(Math.round(hPa * 0.75006))
-  return String(hPa)
+  const value = convertPressure(hPa, u)
+  return u === 'inHg' ? value.toFixed(1) : String(Math.round(value))
 }
 
 export function pressureUnitLabel(): string {

@@ -3,7 +3,7 @@
 // passes them to the backend as query parameters of the same names.
 
 import { SUPPORTED_LOCALES, type Locale } from '../g2/i18n'
-import type { TempUnit, TimeUnit, WindUnit } from '../g2/state'
+import type { PressureUnit, TempUnit, TimeUnit, WindUnit } from '../g2/state'
 
 export type WidgetConfig = {
   lat: string
@@ -11,6 +11,7 @@ export type WidgetConfig = {
   place: string
   temp: TempUnit
   wind: WindUnit
+  pressure: PressureUnit
   time: TimeUnit
   lang: Locale
 }
@@ -24,6 +25,7 @@ export const CONFIG_FIELDS: Record<keyof WidgetConfig, Field> = {
   place: { key: 'widget:place', required: false },
   temp: { key: 'widget:temp', required: true, enum: ['C', 'F'] satisfies TempUnit[] },
   wind: { key: 'widget:wind', required: true, enum: ['kmh', 'mph', 'ms'] satisfies WindUnit[] },
+  pressure: { key: 'widget:pressure', required: true, enum: ['hPa', 'inHg', 'mmHg'] satisfies PressureUnit[] },
   time: { key: 'widget:time', required: true, enum: ['24h', '12h'] satisfies TimeUnit[] },
   lang: { key: 'widget:lang', required: true, enum: SUPPORTED_LOCALES },
 }

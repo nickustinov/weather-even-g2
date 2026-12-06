@@ -16,23 +16,25 @@ export const WIDGET_ENDPOINT = `https://weather-widget.allflix-tmdb-proxy.worker
 export const REFRESH_SECONDS = 900
 
 export const SAMPLE_CONFIG: WidgetConfig = {
-  lat: '59.91', lon: '10.75', place: 'Oslo', temp: 'C', wind: 'kmh', time: '24h', lang: 'en',
+  lat: '59.91', lon: '10.75', place: 'Oslo', temp: 'C', wind: 'kmh', pressure: 'hPa', time: '24h', lang: 'en',
 }
 
 // Initial layout content is limited to 32 UTF-8 bytes a container, so the
-// sample's multi-row columns keep only as many rows as fit.
+// sample keeps only as many rows of a column as fit.
 const SAMPLE_TEXT_BYTES = 32
 
-function trimRows(text: string): string {
+const bytes = (text: string) => new TextEncoder().encode(text).length
+
+function fitSample(text: string): string {
   const rows = text.split('\n')
-  while (rows.length > 1 && new TextEncoder().encode(rows.join('\n')).length > SAMPLE_TEXT_BYTES) rows.pop()
+  while (rows.length > 1 && bytes(rows.join('\n')) > SAMPLE_TEXT_BYTES) rows.pop()
   return rows.join('\n')
 }
 
 export async function sampleResponse(): Promise<WidgetPayload> {
   const { lat: _lat, lon: _lon, ...prefs } = SAMPLE_CONFIG
   const payload = await widgetPayload(parseForecast(SAMPLE_OPEN_METEO), prefs)
-  for (const name of TEXT_NAMES) payload[name] = trimRows(payload[name])
+  for (const name of TEXT_NAMES) payload[name] = fitSample(payload[name])
   return payload
 }
 

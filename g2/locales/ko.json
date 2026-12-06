@@ -204,6 +204,9 @@
     "snow_from": "{time}쯤부터 눈",
     "rain_ongoing": "앞으로 {hours}시간 동안 비",
     "snow_ongoing": "앞으로 {hours}시간 동안 눈",
-    "dry": "앞으로 {hours}시간 동안 강수 없음"
+    "dry": "앞으로 {hours}시간 동안 강수 없음",
+    "dry_short": "강수 없음",
+    "warmest": "{time} 최고 {temp}",
+    "coldest": "{time} 최저 {temp}"
   }
 }

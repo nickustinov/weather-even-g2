@@ -204,6 +204,9 @@
     "snow_from": "sneeuw vanaf ongeveer {time}",
     "rain_ongoing": "regen de komende {hours} uur",
     "snow_ongoing": "sneeuw de komende {hours} uur",
-    "dry": "droog de komende {hours} uur"
+    "dry": "droog de komende {hours} uur",
+    "dry_short": "droog",
+    "warmest": "max {temp} om {time}",
+    "coldest": "min {temp} om {time}"
   }
 }

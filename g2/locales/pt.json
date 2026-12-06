@@ -198,12 +198,15 @@
   },
   "widget": {
     "feels": "sensação {value}°",
-    "rain_stops": "a chuva para por volta das {time}",
-    "snow_stops": "a neve para por volta das {time}",
+    "rain_stops": "chuva até por volta das {time}",
+    "snow_stops": "neve até por volta das {time}",
     "rain_from": "chuva a partir das {time}",
     "snow_from": "neve a partir das {time}",
     "rain_ongoing": "chuva nas próximas {hours} horas",
     "snow_ongoing": "neve nas próximas {hours} horas",
-    "dry": "sem chuva nas próximas {hours} horas"
+    "dry": "sem chuva nas próximas {hours} horas",
+    "dry_short": "seco",
+    "warmest": "máx {temp} às {time}",
+    "coldest": "mín {temp} às {time}"
   }
 }

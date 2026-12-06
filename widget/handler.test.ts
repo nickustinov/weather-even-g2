@@ -3,7 +3,7 @@ import { parseForecast } from './forecast'
 import { handleRequest, type ForecastSource } from './handler'
 import { SAMPLE_OPEN_METEO } from './sample'
 
-const query = 'lat=59.91&lon=10.75&place=Oslo&temp=C&wind=kmh&time=24h&lang=en'
+const query = 'lat=59.91&lon=10.75&place=Oslo&temp=C&wind=kmh&pressure=hPa&time=24h&lang=en'
 const forecast = parseForecast(SAMPLE_OPEN_METEO)
 const source: ForecastSource = vi.fn(async () => ({ forecast, cache: 'hit' as const }))
 

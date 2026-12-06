@@ -10,6 +10,8 @@ export const SAMPLE_OPEN_METEO = {
     wind_speed_10m: 17.6,
     wind_direction_10m: 224,
     is_day: 1,
+    relative_humidity_2m: 87,
+    surface_pressure: 1005.4,
   },
   hourly: {
     time: Array.from({ length: 48 }, (_, i) => {
@@ -28,6 +30,13 @@ export const SAMPLE_OPEN_METEO = {
       5, 5, 5, 5, 5, 5, 10, 10, 15, 40, 65, 75, 80, 85, 80, 70, 25, 15, 10, 5, 5, 5, 5, 5,
       5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5,
     ],
+  },
+  // Oslo's real sun times and UV for these dates.
+  daily: {
+    time: ['2026-12-06', '2026-12-07'],
+    uv_index_max: [0.45, 0.4],
+    sunrise: ['2026-12-06T09:00', '2026-12-07T09:02'],
+    sunset: ['2026-12-06T15:15', '2026-12-07T15:14'],
   },
 }
 

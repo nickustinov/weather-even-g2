@@ -204,6 +204,9 @@
     "snow_from": "snow from around {time}",
     "rain_ongoing": "rain for the next {hours} hours",
     "snow_ongoing": "snow for the next {hours} hours",
-    "dry": "dry for the next {hours} hours"
+    "dry": "dry for the next {hours} hours",
+    "dry_short": "dry",
+    "warmest": "warmest {temp} at {time}",
+    "coldest": "coldest {temp} at {time}"
   }
 }

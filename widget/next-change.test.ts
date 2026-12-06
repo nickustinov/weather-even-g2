@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { HORIZON_HOURS, nextChange, precipitationOf } from './next-change'
+import { parseForecast } from './forecast'
+import { HORIZON_HOURS, nextChange, precipChance, precipitationOf, temperatureTurn } from './next-change'
+import { SAMPLE_OPEN_METEO } from './sample'
 
 const hour = (h: number, code: number, precipProb: number) => ({
   time: `2026-12-06T${String(h).padStart(2, '0')}:00`, temp: 5, code, precipProb,
@@ -56,5 +58,37 @@ describe('nextChange', () => {
 
   it('reports a shorter horizon when the forecast runs out', () => {
     expect(nextChange(0, dryHours(15, 4))).toEqual({ kind: 'dry', hours: 4 })
+  })
+})
+
+describe('precipChance', () => {
+  const sample = parseForecast(SAMPLE_OPEN_METEO)
+  const withHours = (hours: ReturnType<typeof hour>[]) => ({ ...sample, now: { ...sample.now, time: '2026-12-06T14:15' }, hours })
+
+  it('is the likeliest hour from the current one to the horizon', () => {
+    expect(precipChance(sample)).toBe(80)
+  })
+
+  it('leaves out the hours before the current one and past the horizon', () => {
+    const hours = [hour(13, 61, 90), hour(14, 3, 20), ...dryHours(15, HORIZON_HOURS - 1), hour(3, 61, 95)]
+    expect(precipChance(withHours(hours))).toBe(20)
+  })
+
+  it('is zero when the forecast has no hours left', () => {
+    expect(precipChance(withHours([]))).toBe(0)
+  })
+})
+
+describe('temperatureTurn', () => {
+  const at = (h: number, temp: number) => ({ ...hour(h, 3, 0), temp })
+
+  it('names the warmest hour ahead when the day is still warming', () => {
+    expect(temperatureTurn(9, [at(13, 9), at(14, 11), at(15, 12), at(16, 10), at(17, 8)]))
+      .toEqual({ kind: 'warmest', temp: 12, time: '15:00' })
+  })
+
+  it('names the coldest hour ahead when it is cooling down', () => {
+    expect(temperatureTurn(12, [at(17, 11), at(20, 8), at(23, 5), at(2, 4), at(5, 4)]))
+      .toEqual({ kind: 'coldest', temp: 4, time: '02:00' })
   })
 })

@@ -1,8 +1,10 @@
 import type { RectTarget } from '../g2/dot-digits'
 
-// 8-bit greyscale canvas for the backend, where there is no DOM canvas.
-// fillRect makes it a drop-in target for the app's dotted-digit renderer.
-export class GreyBitmap implements RectTarget {
+// An 8-bit opacity mask: the backend's canvas, where there is no DOM one.
+// Shapes are drawn as coverage and given their colour when encoded (see
+// encodeInkPng). fillRect makes it a drop-in target for the app's
+// dotted-digit renderer.
+export class AlphaMask implements RectTarget {
   readonly data: Uint8Array
   level = 255
 
@@ -21,7 +23,7 @@ export class GreyBitmap implements RectTarget {
   }
 
   // Paints `level` scaled by each mask byte's coverage (0–255), keeping the
-  // brighter of the old and new value so overlapping shapes stay lit.
+  // more opaque of the old and new value where shapes overlap.
   drawMask(mask: Uint8Array, maskWidth: number, maskHeight: number, x: number, y: number, level: number): void {
     for (let my = 0; my < maskHeight; my++) {
       const by = y + my
@@ -36,8 +38,8 @@ export class GreyBitmap implements RectTarget {
     }
   }
 
-  crop(x: number, y: number, w: number, h: number): GreyBitmap {
-    const out = new GreyBitmap(w, h)
+  crop(x: number, y: number, w: number, h: number): AlphaMask {
+    const out = new AlphaMask(w, h)
     for (let row = 0; row < h; row++) {
       const from = (y + row) * this.width + x
       out.data.set(this.data.subarray(from, from + w), row * w)

@@ -204,6 +204,9 @@
     "snow_from": "约{time}起有雪",
     "rain_ongoing": "未来{hours}小时有雨",
     "snow_ongoing": "未来{hours}小时有雪",
-    "dry": "未来{hours}小时无降水"
+    "dry": "未来{hours}小时无降水",
+    "dry_short": "无降水",
+    "warmest": "{time}最高{temp}",
+    "coldest": "{time}最低{temp}"
   }
 }

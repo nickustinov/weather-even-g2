@@ -2,7 +2,7 @@
 // glasses screens (through render-shared.ts) and the widget backend.
 
 import type { Translator } from './i18n'
-import type { TimeUnit } from './state'
+import type { PressureUnit, TimeUnit } from './state'
 
 export function windLabel(tr: Translator, deg: number): string {
   return tr.tArr('wind_dir')[Math.round(deg / 45) % 8]
@@ -10,6 +10,20 @@ export function windLabel(tr: Translator, deg: number): string {
 
 export function unitLabel(tr: Translator, unit: string): string {
   return tr.t(`unit_value.${unit}`)
+}
+
+// Open-Meteo reports pressure in hPa. Inches of mercury = hPa × 0.02953;
+// millimetres of mercury = hPa × 0.75006.
+export function convertPressure(hPa: number, unit: PressureUnit): number {
+  if (unit === 'inHg') return hPa * 0.02953
+  if (unit === 'mmHg') return hPa * 0.75006
+  return hPa
+}
+
+// "1006 hPa", "29.71 inHg", "755 mmHg".
+export function pressureText(tr: Translator, unit: PressureUnit, hPa: number): string {
+  const value = convertPressure(hPa, unit)
+  return `${unit === 'inHg' ? value.toFixed(2) : Math.round(value)} ${unitLabel(tr, unit)}`
 }
 
 export function dayAndDate(tr: Translator, weekday: number, dayOfMonth: number): string {

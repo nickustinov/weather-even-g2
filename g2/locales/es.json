@@ -204,6 +204,9 @@
     "snow_from": "nieve desde las {time} aprox.",
     "rain_ongoing": "lluvia las próximas {hours} horas",
     "snow_ongoing": "nieve las próximas {hours} horas",
-    "dry": "sin lluvia las próximas {hours} horas"
+    "dry": "sin lluvia las próximas {hours} horas",
+    "dry_short": "seco",
+    "warmest": "máx {temp} a las {time}",
+    "coldest": "mín {temp} a las {time}"
   }
 }

@@ -1,7 +1,9 @@
-// Minimal PNG encoder for 8-bit greyscale images. The Even app accepts PNG
-// for widget images and reduces them to 16 grey levels itself, so nothing
-// richer is needed. Compression uses the platform's CompressionStream, whose
-// "deflate" format is the zlib stream PNG's IDAT chunk expects.
+// Minimal PNG encoder for one-colour images with transparency: a grey ink
+// drawn through a coverage mask. The Even app treats transparency as black
+// (unlit) on the glasses and reduces the rest to 16 grey levels; its phone
+// previews show their own background through it.
+// Compression uses the platform's CompressionStream, whose "deflate" format is
+// the zlib stream PNG's IDAT chunk expects.
 
 const SIGNATURE = Uint8Array.from([137, 80, 78, 71, 13, 10, 26, 10])
 
@@ -36,9 +38,9 @@ async function deflate(data: Uint8Array<ArrayBuffer>): Promise<Uint8Array> {
   return new Uint8Array(await new Response(stream).arrayBuffer())
 }
 
-export async function encodeGreyPng(width: number, height: number, pixels: Uint8Array): Promise<Uint8Array> {
-  if (pixels.length !== width * height) {
-    throw new Error(`Expected ${width * height} pixels, got ${pixels.length}`)
+export async function encodeInkPng(width: number, height: number, ink: number, alpha: Uint8Array): Promise<Uint8Array> {
+  if (alpha.length !== width * height) {
+    throw new Error(`Expected ${width * height} mask values, got ${alpha.length}`)
   }
 
   const header = new Uint8Array(13)
@@ -46,12 +48,22 @@ export async function encodeGreyPng(width: number, height: number, pixels: Uint8
   view.setUint32(0, width)
   view.setUint32(4, height)
   header[8] = 8 // bit depth
-  header[9] = 0 // colour type: greyscale
+  // RGBA rather than the smaller greyscale-with-alpha: the simulator ignores
+  // alpha in the latter, and RGBA is the form the Even app is sure to handle.
+  header[9] = 6 // colour type: RGBA
 
-  // Every row starts with filter type 0 (none).
-  const raw = new Uint8Array(height * (width + 1))
+  // Every row starts with filter type 0 (none), then four bytes per pixel.
+  const stride = width * 4 + 1
+  const raw = new Uint8Array(height * stride)
   for (let y = 0; y < height; y++) {
-    raw.set(pixels.subarray(y * width, (y + 1) * width), y * (width + 1) + 1)
+    for (let x = 0; x < width; x++) {
+      const at = y * stride + 1 + x * 4
+      // Colour scaled by coverage as well, so decoders that ignore alpha
+      // (the simulator does) still see black where nothing is drawn.
+      const a = alpha[y * width + x]
+      raw.fill(Math.round((ink * a) / 255), at, at + 3)
+      raw[at + 3] = a
+    }
   }
 
   const parts = [SIGNATURE, chunk('IHDR', header), chunk('IDAT', await deflate(raw)), chunk('IEND', new Uint8Array(0))]

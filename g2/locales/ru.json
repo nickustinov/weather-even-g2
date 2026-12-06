@@ -197,13 +197,16 @@
     "us": "US"
   },
   "widget": {
-    "feels": "ощущается {value}°",
-    "rain_stops": "дождь закончится около {time}",
-    "snow_stops": "снег закончится около {time}",
+    "feels": "ощущ. {value}°",
+    "rain_stops": "дождь примерно до {time}",
+    "snow_stops": "снег примерно до {time}",
     "rain_from": "дождь примерно с {time}",
     "snow_from": "снег примерно с {time}",
     "rain_ongoing": "дождь ближайшие {hours} часов",
     "snow_ongoing": "снег ближайшие {hours} часов",
-    "dry": "без осадков ближайшие {hours} часов"
+    "dry": "без осадков ближайшие {hours} часов",
+    "dry_short": "сухо",
+    "warmest": "макс. {temp} в {time}",
+    "coldest": "мин. {temp} в {time}"
   }
 }

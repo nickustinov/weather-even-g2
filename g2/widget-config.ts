@@ -22,6 +22,7 @@ export function widgetConfig(city: City | null, prefs: UnitPrefs, lang: Locale):
     place: city?.name ?? '',
     temp: prefs.temp,
     wind: prefs.wind,
+    pressure: prefs.pressure,
     time: prefs.time,
     lang,
   }

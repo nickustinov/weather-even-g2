@@ -12,7 +12,7 @@ Weather forecast for [Even Realities G2](https://www.evenrealities.com/) smart g
 - **Pollen** counts and **air quality** sub-screen using Open-Meteo's air-quality endpoint (Europe-only for pollen, AQI everywhere).
 - **Phosphor weather icons** rendered to canvas for crisp 4-bit greyscale output.
 - **Custom dotted-LED digit font** for big-headline numbers (current temp, current humidity, current UV, EU AQI, today's precipitation, current wind).
-- **Dashboard widget** – current conditions and the next rain or snow change on the Card, plus the next seven hours when expanded (Even Realities App 2.5.0+).
+- **Dashboard widget** – the temperature, today's range, wind, the next sunrise or sunset, pressure, rain chance, UV, humidity and the next rain or snow change on the Card, plus the next seven hours when expanded (Even Realities App 2.5.0+).
 
 ## Screens
 
@@ -39,7 +39,7 @@ Widget:  [G2 Dashboard] <--BLE--  [Even app]           <--HTTPS--> [widget Worke
 
 The plugin has no backend: the webview calls Open-Meteo directly (free, CORS-enabled). Phone UI and glasses rendering both run in the same webview process, sharing the in-memory cache for cities / unit prefs / screen prefs.
 
-The Dashboard widget runs none of our code. The Even app reads `widget/manifest.json`, takes the settings the plugin saved (location rounded to two decimals, units, language), calls the widget Worker and binds its JSON to `widget/layout.json`. The Worker (`widget/`, on Cloudflare Workers) fetches Open-Meteo, formats every string in the user's language and units, and draws the dotted headline as PNG tiles. It stores nothing and logs no locations; upstream forecasts are cached per location for 10 minutes so users at the same place share one Open-Meteo call.
+The Dashboard widget runs none of our code. The Even app reads `widget/manifest.json`, takes the settings the plugin saved (location rounded to two decimals, units, language), calls the widget Worker and binds its JSON to `widget/layout.json`. The Worker (`widget/`, on Cloudflare Workers) fetches Open-Meteo, formats every string in the user's language and units, and draws the dotted headline and the stat icons as PNG images. It stores nothing and logs no locations; upstream forecasts are cached per location for 10 minutes so users at the same place share one Open-Meteo call.
 
 ```
 g2/

@@ -1,106 +1,132 @@
 {
   "card": {
-    "containerTotalNum": 6,
+    "containerTotalNum": 9,
     "textObject": [
       {
         "containerID": 1,
         "containerName": "header",
-        "xPosition": 8,
-        "yPosition": 4,
-        "width": 336,
+        "xPosition": 20,
+        "yPosition": 12,
+        "width": 312,
         "height": 28,
         "content": ""
       },
       {
         "containerID": 2,
-        "containerName": "range",
-        "xPosition": 8,
-        "yPosition": 156,
-        "width": 336,
-        "height": 28,
+        "containerName": "summary",
+        "xPosition": 216,
+        "yPosition": 46,
+        "width": 136,
+        "height": 56,
         "content": ""
       },
       {
         "containerID": 3,
-        "containerName": "next",
-        "xPosition": 8,
-        "yPosition": 188,
-        "width": 336,
-        "height": 56,
+        "containerName": "statsLeft",
+        "xPosition": 52,
+        "yPosition": 132,
+        "width": 158,
+        "height": 84,
+        "content": ""
+      },
+      {
+        "containerID": 4,
+        "containerName": "statsRight",
+        "xPosition": 246,
+        "yPosition": 132,
+        "width": 86,
+        "height": 84,
+        "content": ""
+      },
+      {
+        "containerID": 5,
+        "containerName": "outlook",
+        "xPosition": 20,
+        "yPosition": 246,
+        "width": 312,
+        "height": 28,
         "content": ""
       }
     ],
     "imageObject": [
       {
-        "containerID": 4,
-        "containerName": "head0",
-        "xPosition": 8,
-        "yPosition": 52,
-        "width": 100,
-        "height": 88
-      },
-      {
-        "containerID": 5,
-        "containerName": "head1",
-        "xPosition": 108,
-        "yPosition": 52,
-        "width": 100,
-        "height": 88
-      },
-      {
         "containerID": 6,
-        "containerName": "head2",
-        "xPosition": 208,
-        "yPosition": 52,
-        "width": 72,
-        "height": 88
+        "containerName": "head0",
+        "xPosition": 20,
+        "yPosition": 50,
+        "width": 100,
+        "height": 52
+      },
+      {
+        "containerID": 7,
+        "containerName": "head1",
+        "xPosition": 120,
+        "yPosition": 50,
+        "width": 96,
+        "height": 52
+      },
+      {
+        "containerID": 8,
+        "containerName": "icons0",
+        "xPosition": 20,
+        "yPosition": 134,
+        "width": 24,
+        "height": 80
+      },
+      {
+        "containerID": 9,
+        "containerName": "icons1",
+        "xPosition": 216,
+        "yPosition": 134,
+        "width": 24,
+        "height": 80
       }
     ]
   },
   "expanded": {
-    "containerTotalNum": 11,
+    "containerTotalNum": 10,
     "textObject": [
       {
         "containerID": 1,
         "containerName": "headerFull",
-        "xPosition": 8,
-        "yPosition": 4,
-        "width": 560,
+        "xPosition": 20,
+        "yPosition": 12,
+        "width": 536,
         "height": 28,
         "content": ""
       },
       {
         "containerID": 2,
         "containerName": "range",
-        "xPosition": 8,
-        "yPosition": 156,
-        "width": 272,
+        "xPosition": 20,
+        "yPosition": 147,
+        "width": 264,
         "height": 28,
         "content": ""
       },
       {
         "containerID": 3,
         "containerName": "detail",
-        "xPosition": 8,
-        "yPosition": 184,
-        "width": 272,
+        "xPosition": 20,
+        "yPosition": 175,
+        "width": 264,
         "height": 28,
         "content": ""
       },
       {
         "containerID": 4,
         "containerName": "next",
-        "xPosition": 8,
-        "yPosition": 212,
-        "width": 272,
+        "xPosition": 20,
+        "yPosition": 203,
+        "width": 264,
         "height": 56,
         "content": ""
       },
       {
         "containerID": 5,
         "containerName": "times",
-        "xPosition": 284,
-        "yPosition": 54,
+        "xPosition": 288,
+        "yPosition": 63,
         "width": 60,
         "height": 196,
         "content": ""
@@ -108,8 +134,8 @@
       {
         "containerID": 6,
         "containerName": "temps",
-        "xPosition": 348,
-        "yPosition": 54,
+        "xPosition": 350,
+        "yPosition": 63,
         "width": 42,
         "height": 196,
         "content": ""
@@ -118,7 +144,7 @@
         "containerID": 7,
         "containerName": "precip",
         "xPosition": 394,
-        "yPosition": 54,
+        "yPosition": 63,
         "width": 48,
         "height": 196,
         "content": ""
@@ -126,9 +152,9 @@
       {
         "containerID": 8,
         "containerName": "conds",
-        "xPosition": 446,
-        "yPosition": 54,
-        "width": 126,
+        "xPosition": 444,
+        "yPosition": 63,
+        "width": 124,
         "height": 196,
         "content": ""
       }
@@ -137,26 +163,18 @@
       {
         "containerID": 9,
         "containerName": "head0",
-        "xPosition": 8,
-        "yPosition": 52,
+        "xPosition": 20,
+        "yPosition": 70,
         "width": 100,
-        "height": 88
+        "height": 52
       },
       {
         "containerID": 10,
         "containerName": "head1",
-        "xPosition": 108,
-        "yPosition": 52,
-        "width": 100,
-        "height": 88
-      },
-      {
-        "containerID": 11,
-        "containerName": "head2",
-        "xPosition": 208,
-        "yPosition": 52,
-        "width": 72,
-        "height": 88
+        "xPosition": 120,
+        "yPosition": 70,
+        "width": 96,
+        "height": 52
       }
     ]
   }

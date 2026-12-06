@@ -204,6 +204,9 @@
     "snow_from": "{time}頃から雪",
     "rain_ongoing": "今後{hours}時間は雨",
     "snow_ongoing": "今後{hours}時間は雪",
-    "dry": "今後{hours}時間は降水なし"
+    "dry": "今後{hours}時間は降水なし",
+    "dry_short": "降水なし",
+    "warmest": "{time}に最高{temp}",
+    "coldest": "{time}に最低{temp}"
   }
 }

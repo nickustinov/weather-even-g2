@@ -1,8 +1,9 @@
-// The one-line outlook under the widget's headline: when rain or snow stops or
-// starts. It is always a clock time, never "in 20 min", because the glasses
-// keep showing the last content whenever the Even app stops refreshing it.
+// The one-line outlook at the bottom of the widget: when rain or snow stops or
+// starts, or on a dry day the warmest or coldest hour ahead. It is always a
+// clock time, never "in 20 min", because the glasses keep showing the last
+// content whenever the Even app stops refreshing it.
 
-import type { Hour } from './forecast'
+import type { Forecast, Hour } from './forecast'
 
 export type Precip = 'rain' | 'snow'
 
@@ -43,4 +44,24 @@ export function nextChange(nowCode: number, upcoming: Hour[]): NextChange {
   const first = window.find(h => wet(h))
   if (!first) return { kind: 'dry', hours: window.length }
   return { kind: 'starts', precip: wet(first)!, time: clock(first) }
+}
+
+// The highest chance of rain or snow from the current hour to the end of the
+// horizon: the window the outlook describes.
+export function precipChance(f: Forecast): number {
+  const currentHour = `${f.now.time.slice(0, 13)}:00`
+  const window = f.hours.filter(h => h.time >= currentHour).slice(0, HORIZON_HOURS + 1)
+  return Math.max(0, ...window.map(h => h.precipProb))
+}
+
+// The temperature extreme ahead that differs more from now: the day's warmth
+// still to come, or the night's low.
+export function temperatureTurn(nowTemp: number, ahead: Hour[]): { kind: 'warmest' | 'coldest'; temp: number; time: string } {
+  const temps = ahead.map(h => h.temp)
+  const max = Math.max(...temps)
+  const min = Math.min(...temps)
+  const kind = max - nowTemp >= nowTemp - min ? 'warmest' : 'coldest'
+  const temp = kind === 'warmest' ? max : min
+  const at = ahead.find(h => h.temp === temp)!
+  return { kind, temp, time: clock(at) }
 }

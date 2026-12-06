@@ -46,6 +46,18 @@
         "ms"
       ]
     },
+    "pressure": {
+      "type": "string",
+      "source": {
+        "localStorage": "widget:pressure"
+      },
+      "required": true,
+      "enum": [
+        "hPa",
+        "inHg",
+        "mmHg"
+      ]
+    },
     "time": {
       "type": "string",
       "source": {
@@ -103,6 +115,9 @@
         "wind": {
           "from": "config.wind"
         },
+        "pressure": {
+          "from": "config.pressure"
+        },
         "time": {
           "from": "config.time"
         },
@@ -113,17 +128,22 @@
     },
     "responseMap": {
       "header": "$.header",
-      "range": "$.range",
-      "next": "$.next",
+      "summary": "$.summary",
+      "statsLeft": "$.statsLeft",
+      "statsRight": "$.statsRight",
+      "outlook": "$.outlook",
       "headerFull": "$.headerFull",
+      "range": "$.range",
       "detail": "$.detail",
+      "next": "$.next",
       "times": "$.times",
       "temps": "$.temps",
       "precip": "$.precip",
       "conds": "$.conds",
       "head0": "$.head0",
       "head1": "$.head1",
-      "head2": "$.head2"
+      "icons0": "$.icons0",
+      "icons1": "$.icons1"
     }
   },
   "defaultData": {
@@ -133,11 +153,16 @@
       "place": "Oslo",
       "temp": "C",
       "wind": "kmh",
+      "pressure": "hPa",
       "time": "24h",
       "lang": "en"
     },
     "response": {
       "header": "oslo  ·  rain",
+      "summary": "↑ 11°  ↓ 5°\nfeels 6°",
+      "statsLeft": "18 km/h sw\nset 15:15\n1005 hPa",
+      "statsRight": "80%\nuv 0\n87%",
+      "outlook": "rain stops around 16:00",
       "headerFull": "oslo  ·  sun 6  ·  rain",
       "range": "↑ 11°    ↓ 5°",
       "detail": "feels 6°  ·  18 km/h sw",
@@ -146,26 +171,39 @@
       "temps": "9°\n8°\n8°\n7°\n7°\n6°\n6°",
       "precip": "70%\n25%\n15%\n10%\n5%\n5%\n5%",
       "conds": "rain\novercast\novercast",
-      "head0": "iVBORw0KGgoAAAANSUhEUgAAAGQAAABYCAAAAAAmMQ1eAAAAc0lEQVR4nO3VMQqAMBQE0dz/BrmtXUALfybIRmUe6TSsTGNrkqRC7/UBlzeORJgLMdcMNH19+eby6VFkJMJciLkQcyHmQsy1ZkzPnPryxpEIcyHmelzkO78So2YuxFyIuRBzIeYaVn7t7xyJMBdiLkn6qQPM00ULrlKLPgAAAABJRU5ErkJggg==",
-      "head1": "iVBORw0KGgoAAAANSUhEUgAAAGQAAABYCAAAAAAmMQ1eAAABpUlEQVR4nO2YO5ODIBSFrWmpba1tY0urra22saVdW1poz79dks3GTFQkuZCd2blfpzIcOHAfSVEwDMMwDMMwDPPXlKfWo8p8CrK3uGGHKouEGAA3qcqjegPoDNtpLEyzPFYaUKk12tWctcGQVkPBrNwRc1qVBk6u3wqNLp2GsG7zlIVBukt23jvjEiaVhsS892lEs/fpFcRlpnpfn7yVariEuLVuf8iEjRvxAtLHm9GTnjHuD1I0vyqLqfqZJxDaZWgFh9Rwt5PogvcU+n2Nh9BQTmQS6WPTH0EkEBrpRJrYjUjCwY+x1z96NRtoRK/m/QIZKyIsIa3EinSUihLpgo+mUAwdUKOPGaZpmcvZiCX2mCga3uxzhMZMMKu4tiIHAeDbCKKGz+EOQ2AO0fpKQNXwKjNsu53k5cmXTJemuncOl9r4zLXjNh19GzeZZvTF9xmtx2y/HaTd6iITo9N38SsUpc5G8g/Nao7TzZssZpUI9Kw0FrO+9ptvIotZHTG5B9APZqXKJivk7+3NZ9ZCRrPu5DTrDpv1At0HzCpExn/SGIb5LN89RZl1fxP8ngAAAABJRU5ErkJggg==",
-      "head2": "iVBORw0KGgoAAAANSUhEUgAAAEgAAABYCAAAAABzUO4AAAAAHElEQVR4nO3BAQEAAACCIP+vbkhAAQAAAAAAfBgZGAABPjavhgAAAABJRU5ErkJggg=="
+      "head0": "iVBORw0KGgoAAAANSUhEUgAAAGQAAAA0CAYAAAB8bJ2jAAACMElEQVR4nO2aP04CQRSHqalMqEmsaNmayoQWohX1tlCZ0EK0ot1t6bwB3kBvoDfQG+gNlB/mJaCw7ozO7JuZ35dMgbu8efLt/N1ptSpYr9cfx4qra/9Bk3U7h0KUQSHKoBBlUIgyKIQQTU9N3Vxc5Kzmd1CTiEEuFKIsFwpRlguFKMuFQpTlErUQogxNT0bqLaTT6ZyrSERIVUi73T6bTCbFrj4KcRezDt1uN1ssFk+oqyzLdwpxGPM3IKMoijfUM5/PH9FSKMRhzCrw469WqxfUkef5XWOJVJGSkO2YUSL+bDa7d1UHqQlmUzJm7LqpulQ9Nb6vuc7ZJf1+/3I0Gt1Mp9MNyna8eEC94/H41igQhfyNXq93IePEsbJbd5hAIfYMBoNc4mMGhc8QhIK/bUW9GgelEDuyLLtCXIwRELB/TYRAknFgCjFnfzqLdcaxezDN/S6qFhRiznA4vEbMg7UFaQ6sKyDEqgVow1cf7xKMDaHlfBIKUUZMQozXGBqJQYgM6sarcI3EIET2qbCtHnwriUEIQOtA3njxFLyUWMA6RFoKNhaDFBNLCxHknYdJaTrnA4JI0hC0DHRhmH1hQ5FCAgB7Xir/11SFyKkTdVPlFIXIjGy5XD43ncsPUhOy31Wd2qonHjHuqmzfLdheSwmrropC3AERxl0VhbhDDjwYfYlC/IKd4sobKMQfWNFj36vyJgrxh5xmbDoP0vo6OgQZVofniBtwsjHILXpCvPIJphO4s9uocvgAAAAASUVORK5CYII=",
+      "head1": "iVBORw0KGgoAAAANSUhEUgAAAGAAAAA0CAYAAAB1hz3ZAAABlElEQVR4nO3aMU6EUBAG4K2pTKg3sdqaFhpNaNnEihZaaDShZaMV7dJSrTfQG+gN9AZ6A72B8heTbDZYwm92/i8hW2wzefOY93jzVisRERERERERERFZXhiGl5vN5gq/7FjcyLLsvm3bt2EYfk6fqqqe4jgu2DGeNRvsrus+m6Z5tec4Efv9/itN01t2rGdpu90+rNfraOq/KIpuyrJ8PH4jgiC4WDpG98Z14RpvCJKAcqUkEGDQd7vdO5JQFMWBHY9LSELf999IAsoTOx6XMPBWitixuGW7pL8Wb5nZuCW9QwLyPO/ZsbiEL2UkAG8COxa3tA6Q2ccZOw63VIKIsPtRAohwfoQEYDfEjsWlrus+kAD1DQhs9td1/cyOxR2r/Zr9BBh8NGYw+EmSlOx4XEE3zGY+GjTseFzAjEe/2BZczfyZTDXjTx8suKr5M5kacGvMY5+vgZ+ZzvRF5B9ArceORzsdknHRfdEBG4n1eHH5SpeuFobSY0cMuAHHjscdKz264UCi0kOm0kOm0kOm0iMi4tYvI8cHeGC3jk8AAAAASUVORK5CYII=",
+      "icons0": "iVBORw0KGgoAAAANSUhEUgAAABgAAABQCAYAAAADfLX5AAAC0klEQVR4nO2Zv27iQBDGqakiUSNdRQstNDmJFpRUtNBCFYkWdKlocUuVvEHyBndvcPcG4Q2SN0j4Jf6i9Xptr42dU6QdaQR4Z3b+7O7M56XVClQXdTqdH91ud1D7xO12+2K5XD4cDodXeLfbPdVqaDabRUw8nU5vB4PB9Xa7/bff759rMzAajRawfmMEg3YURNrr9S7PNkgkGGBCPZtMJr+UQqIzHXonvFmv17+LeLPZ/GUS0mZHtFqtHk8R/OQzFWFs4E8Ro2x7h65pkMgwMB6Pb85Ol4uIAgNElhjAM580FTGTs9NSlmMDhWkqYlJjboCvpdNi7X1TwekeDofzsgYi31SQZ/I9n8/vGorXfejOIjaCub+zykZlUuGjNPT7/StO9qm6HmuZHCIVKgVx6T420iMaaz6BAgX6bkQ5oN7QxLNkGAMHIVvaAIUtiqIXuleWDGPIVO4HNBQnQoiJaopMpcltEvaEa0UN5Fl4x2Se5a1Pgmh9oARbQaCWVNAqGYfpbORe3c12iLkSyI4fUtAA/Zffi8Xi3pUSnjGGjPCqdJgr1ZBQwEsG+M72oz0WRQ+EQRYddL2QHUK+aEHnJfVOkEd4XgYtIOsT7ScJvdUir7dIE3eSU9gXp7rkmfN9LYR16oDu9tvQ/4PxjRFbjlzaZcGXvUo3Z4AKWYUbe7MMFChQoJgaAV40fS47XBWWZ4x5gy/bW5SFccA/VEpwKsx3nglLIesdFV7rdpESbCrazZ0x3bh43QijgKATmbU+4IwLniCLDrq5kQjvZ3mCsjmBiWdlJPN9QteRvl1JVzvmIgsRpq405b0vmpMz5oWsiDlYw8TDMre1AsbsJle+FUWi+csjccoDg7LWSTtPnDgf2mpCB84cGt65IkVH+porZSAvNXisW/Y8Oai0AZ0PFtDnxGYa4H3LxfoPh88sGZNTBlhxvKsKGW1mrkpv/4ECOekNYWh0g1DEgQwAAAAASUVORK5CYII=",
+      "icons1": "iVBORw0KGgoAAAANSUhEUgAAABgAAABQCAYAAAADfLX5AAADQUlEQVR4nO2ZPY4aMRTHt6aKRI2UihZaaBKJFpStaKGFJivRgpKKdqalSm6QvUFyg+QGyQ2SGyT8RvxXXo+/xswoSsRfMjLP9rPn+X3Zvrv779Hv91/OZrO3q9Xqw263+0yhDo22bMaDwWAMs9Pp9DtU6EPfRsxZHYPLsvy1WCzeT6fTNf/X6/VHCnVotNGH//P5/F0Scz5fzHq93gtorPJ4PP7gP4U6NNr4r0kZG1v5g5iLNhwOX2vFoumLaBNNk8DDyZwNK4ri53a7fTTpDEQMdn9o5kIAY+Hh3HwxshsZsFwuS1d/2uxF2hKogBzpbDegHbZ4hPF4fE+brUGuiZ/kzCAX3ZS1Pbndpomf0bW50hoBNYRuMxdcmwoP6Ix9Ikor2iw1scpwQgX9p8T6ufYsCWfj+kLJGnyboJMJsNzzpn+/Ki6YkJXKXmQntv1kg5Xir5hkv99/hbnLT10FXARM8ZzZ+n7DDd1BaUtnE6D7dtbRKlpxdudg/Sp3gtDYCsprfCkgbsKX6CrljHpWpYDPsoII5FVrCZcPODMzHSHblvekUJ9MJiuj/SHLq6KSYnw4HL4pfaeuia5SWxjg/+2MD0CjjT5ZzJXtuZibk/hy1yhYGaKI9aNP8CuQ4Waz+aQDntQwNRxK66jrXEeBZ7U//GD+MqIWJqj4wDOoANFPvyBVlDV0vsmAlZGi+NSUtqzVC8jQNCr8DcU0vixDO29uYboKRKCJxNgUy8VVFEnM5RVznF30IO49hl4QctdS16i7dp0ohYSA4x2bhM7PB50H/c7Tlhv+PjCi1k6UNjAivCel8S1jDLqNwcnJ6bV2ABRzhUCF2FYmUcRyOT85t1DECwI5hyKWgpH3ljEGZXUh10BbVnaXEvAFidF7IetaFZ/dxC3T17wkCUKrbyLX0P1qDbmJFGOSYkXTgC/E7lgrNPpUCzLIoGhDV8k+6CiVNFZfkGqdWjXjfJflNWA4qQc6FIKbYOq+d4Ya9MgQs2AOGBKJ73nACYnJlwaSg+oBScqQfAg3mJS+lyXaKGJGnyzVljvmvDUajd7Y7dD0zpZ8wreBCPROdvFP1QGPOjQ2ODseCGwgTBCLclPqVzP+Z/AHswBAQ5WohQgAAAAASUVORK5CYII="
     }
   },
   "bindings": {
     "header": {
       "from": "data.header"
     },
-    "range": {
-      "from": "data.range"
+    "summary": {
+      "from": "data.summary"
     },
-    "next": {
-      "from": "data.next"
+    "statsLeft": {
+      "from": "data.statsLeft"
+    },
+    "statsRight": {
+      "from": "data.statsRight"
+    },
+    "outlook": {
+      "from": "data.outlook"
     },
     "headerFull": {
       "from": "data.headerFull"
     },
+    "range": {
+      "from": "data.range"
+    },
     "detail": {
       "from": "data.detail"
+    },
+    "next": {
+      "from": "data.next"
     },
     "times": {
       "from": "data.times"
@@ -185,8 +223,11 @@
     "head1": {
       "from": "data.head1"
     },
-    "head2": {
-      "from": "data.head2"
+    "icons0": {
+      "from": "data.icons0"
+    },
+    "icons1": {
+      "from": "data.icons1"
     }
   }
 }

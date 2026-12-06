@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildLayout, fitWidth, HEADLINE, HEADLINE_TILES, VIEW_SIZE, type ViewName } from './layout'
+import { buildLayout, fitWidth, HEADLINE, HEADLINE_TILES, HEADLINE_Y, LINE_HEIGHT, STAT_COLUMNS, STAT_ICON_SIZE, VIEW_SIZE, type ViewName } from './layout'
 
 // Limits from https://hub.evenrealities.com/docs/build/widgets (Layout limits).
 const views = Object.entries(buildLayout()) as [ViewName, ReturnType<typeof buildLayout>[ViewName]][]
@@ -47,17 +47,40 @@ describe('widget layout', () => {
     for (const t of view.textObject) expect(t.content).toBe('')
   })
 
-  it.each(views)('%s tiles the headline strip without gaps', (_name, view) => {
-    const tiles = view.imageObject.filter(i => i.containerName.startsWith('head'))
-    expect(tiles.map(t => t.width)).toEqual(HEADLINE_TILES)
+  // The firmware's draw order for overlapping containers is not documented.
+  it.each(views)('%s keeps containers apart', (_name, view) => {
+    const all = [...view.textObject, ...view.imageObject]
+    for (const [i, a] of all.entries()) {
+      for (const b of all.slice(i + 1)) {
+        const apart = a.xPosition + a.width <= b.xPosition || b.xPosition + b.width <= a.xPosition
+          || a.yPosition + a.height <= b.yPosition || b.yPosition + b.height <= a.yPosition
+        expect(apart, `${a.containerName} and ${b.containerName}`).toBe(true)
+      }
+    }
+  })
+
+  it.each(views)('%s tiles the headline strip without gaps', (name, view) => {
+    const tiles = HEADLINE_TILES.map(t => view.imageObject.find(i => i.containerName === t.name)!)
     let x = HEADLINE.x
-    for (const t of tiles) {
-      expect(t.xPosition).toBe(x)
-      expect(t.yPosition).toBe(HEADLINE.y)
-      expect(t.height).toBe(HEADLINE.height)
+    for (const [i, t] of tiles.entries()) {
+      expect([t.xPosition, t.yPosition, t.width, t.height]).toEqual([x, HEADLINE_Y[name], HEADLINE_TILES[i].width, HEADLINE.height])
       x += t.width
     }
     expect(x - HEADLINE.x).toBe(HEADLINE.width)
+  })
+})
+
+describe('card stats', () => {
+  const card = buildLayout().card
+
+  it.each(STAT_COLUMNS)('$text has an icon level with each of its lines', (column) => {
+    const text = card.textObject.find(t => t.containerName === column.text)!
+    const icons = card.imageObject.find(i => i.containerName === column.icons)!
+    expect(text.height).toBe(column.rows.length * LINE_HEIGHT)
+    expect(icons.width).toBe(STAT_ICON_SIZE)
+    expect(icons.xPosition + icons.width).toBeLessThan(text.xPosition)
+    expect(icons.yPosition - text.yPosition).toBe(2)
+    expect(icons.height).toBe((column.rows.length - 1) * LINE_HEIGHT + STAT_ICON_SIZE)
   })
 })
 

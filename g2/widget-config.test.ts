@@ -27,11 +27,11 @@ describe('resolveWidgetCity', () => {
 })
 
 describe('widgetConfig', () => {
-  const prefs: UnitPrefs = { ...DEFAULT_UNIT_PREFS, temp: 'F', wind: 'mph', time: '12h' }
+  const prefs: UnitPrefs = { ...DEFAULT_UNIT_PREFS, temp: 'F', wind: 'mph', pressure: 'inHg', time: '12h' }
 
   it('describes the city with rounded coordinates, the units and the language', () => {
     expect(widgetConfig(oslo, prefs, 'nl')).toEqual({
-      lat: '59.91', lon: '10.75', place: 'Oslo', temp: 'F', wind: 'mph', time: '12h', lang: 'nl',
+      lat: '59.91', lon: '10.75', place: 'Oslo', temp: 'F', wind: 'mph', pressure: 'inHg', time: '12h', lang: 'nl',
     })
   })
 
