@@ -7,9 +7,12 @@ import { parseWidgetQuery } from './request'
 
 export const WIDGET_PATH = '/v1/widget'
 
-// `cache` reports whether the upstream forecast came from the edge cache, so
-// a deployment can be checked without access to Open-Meteo's counters.
-export type ForecastSource = (lat: string, lon: string) => Promise<{ forecast: Forecast; cache: 'hit' | 'miss' }>
+// `cache` reports whether the upstream forecast came from cache, and `source`
+// names the provider that supplied it.
+export type ForecastCacheState = 'hit' | 'miss' | 'stale'
+export type ForecastProvider = 'metno' | 'open-meteo'
+export type ForecastResult = { forecast: Forecast; cache: ForecastCacheState; source?: ForecastProvider }
+export type ForecastSource = (lat: string, lon: string) => Promise<ForecastResult>
 
 function json(status: number, body: unknown, headers: Record<string, string> = {}): Response {
   return new Response(JSON.stringify(body), {
@@ -35,5 +38,7 @@ export async function handleRequest(request: Request, getForecast: ForecastSourc
     return json(502, { error: 'forecast unavailable' })
   }
 
-  return json(200, await widgetPayload(source.forecast, query.prefs), { 'x-forecast-cache': source.cache })
+  const headers: Record<string, string> = { 'x-forecast-cache': source.cache }
+  if (source.source) headers['x-forecast-source'] = source.source
+  return json(200, await widgetPayload(source.forecast, query.prefs), headers)
 }
